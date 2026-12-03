@@ -27,15 +27,20 @@
 ## Структура
 
 ```
-index.html                     — вся страница: HTML+CSS+JS в одном файле, работает офлайн
-.github/workflows/pages.yml    — автодеплой на GitHub Pages
+index.html — вся страница: HTML+CSS+JS в одном файле, работает офлайн
 ```
 
 ## Деплой
 
-При каждом push в `main` workflow [pages.yml](.github/workflows/pages.yml) автоматически публикует сайт на GitHub Pages по адресу `https://netefick.github.io/sdust-checklist/`.
+Сайт публикуется GitHub Pages прямо из ветки `main`: `index.html` в корне — это готовый сайт, ничего собирать не нужно.
 
-Если Pages ещё не включился автоматически: **Settings → Pages → Build and deployment → Source: GitHub Actions**, затем перезапустите workflow «Deploy to GitHub Pages» (вкладка Actions).
+1. **Settings → Pages → Build and deployment → Source: Deploy from a branch**
+2. Branch: `main`, папка: `/ (root)` → **Save**
+3. Через минуту-две сайт откроется по адресу `https://netefick.github.io/sdust-checklist/`
+
+Дальше сайт обновляется сам при каждом изменении `index.html` в `main`.
+
+Альтернативно сайт можно публиковать через GitHub Actions (файл `.github/workflows/pages.yml`) — но «Deploy from a branch» полностью покрывает задачу и не требует дополнительного файла.
 
 ## Обновление сайта
 
