@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDUST 2027 · Чек-лист документов · Mechatronic Engineering (АТПП)</title>
+<style>
+:root{
+  --teal:#0f766e; --teal-dark:#115e59; --teal-light:#ccfbf1;
+  --orange:#ea580c; --amber:#b45309;
+  --bg:#f6f8f9; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+  --line:#e5e7eb; --ok:#16a34a; --warn:#d97706; --danger:#dc2626;
+  --radius:14px; --shadow:0 1px 3px rgba(16,24,40,.08),0 4px 14px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:0 clamp(10px,3vw,20px)}
+a{color:var(--teal);text-decoration:none;border-bottom:1px dotted rgba(15,118,110,.5)}
+a:hover{color:var(--teal-dark)}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+button{font:inherit;cursor:pointer}
+/* ---------- header ---------- */
+header.top{background:linear-gradient(160deg,#0f766e 0%,#134e4a 70%);color:#fff;padding:clamp(18px,4vw,34px) 0 0}
+.top h1{font-size:clamp(1.35rem,4.5vw,2.1rem);font-weight:800;letter-spacing:.2px;margin:0 0 6px}
+.top .sub{color:#99f6e4;font-size:clamp(.85rem,2.6vw,1rem);margin:0 0 14px}
+.badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:.78rem;margin:0 6px 8px 0}
+.badge b{color:#fdba74}
+.toprow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.countbox{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:10px 16px;min-width:210px;flex:1}
+.countbox .lbl{font-size:.72rem;color:#99f6e4;text-transform:uppercase;letter-spacing:.06em}
+.countbox .val{font-size:clamp(1.2rem,4vw,1.7rem);font-weight:800}
+.countbox .hint{font-size:.72rem;color:#ccfbf1}
+.progress{height:10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:4px 0 0}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#34d399,#a7f3d0);transition:width .4s}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 18px}
+.btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 14px;font-size:.85rem;font-weight:600}
+.btn:hover{background:rgba(255,255,255,.22)}
+.btn.primary{background:#f59e0b;border-color:#f59e0b;color:#1c1917}
+/* ---------- notice ---------- */
+.notice{background:#fffbeb;border:1px solid #fcd34d;border-radius:var(--radius);padding:12px 16px;margin:16px 0;font-size:.85rem}
+.notice b{color:var(--amber)}
+/* ---------- tabs ---------- */
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--bg)}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.86rem;font-weight:600;color:var(--muted)}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+/* ---------- filters ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.8rem;color:var(--muted);font-weight:600}
+.chip.active{background:var(--teal-light);border-color:var(--teal);color:var(--teal-dark)}
+/* ---------- cards ---------- */
+section.page{display:none;padding-bottom:60px}
+section.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+.card.done{border-left:5px solid var(--ok)}
+.card.doing{border-left:5px solid #f59e0b}
+.card.none{border-left:5px solid #cbd5e1}
+.cardhead{display:flex;gap:12px;padding:14px 16px;align-items:flex-start}
+.check{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:2px solid #94a3b8;background:#fff;margin-top:2px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1rem;transition:all .15s}
+.check:hover{border-color:var(--teal)}
+.card.done .check{background:var(--ok);border-color:var(--ok)}
+.ct{flex:1;min-width:0}
+.ct h3{font-size:1.02rem;margin:0 0 3px}
+.ct .sub{font-size:.84rem;color:var(--muted)}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:.72rem;font-weight:700;border-radius:6px;padding:2px 8px;background:#f1f5f9;color:#475569}
+.tag.req{background:#fee2e2;color:#b91c1c}
+.tag.rec{background:#fef3c7;color:#92400e}
+.tag.opt{background:#f1f5f9;color:#64748b}
+.tag.cat{background:var(--teal-light);color:var(--teal-dark)}
+.statusbtn{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.75rem;font-weight:700;color:var(--muted)}
+.card.done .statusbtn{display:none}
+.card.doing .statusbtn{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+details.steps{border-top:1px dashed var(--line)}
+details.steps>summary{list-style:none;cursor:pointer;padding:10px 16px;font-weight:700;color:var(--teal-dark);font-size:.88rem;user-select:none}
+details.steps>summary::-webkit-details-marker{display:none}
+details.steps>summary::before{content:"▾ ";display:inline-block;transition:transform .2s}
+details.steps[open]>summary::before{transform:rotate(180deg)}
+.stepsbody{padding:2px 16px 16px;font-size:.9rem}
+.stepsbody ol,.stepsbody ul{margin:.4em 0 .8em;padding-left:1.3em}
+.stepsbody li{margin:.35em 0}
+.stepsbody .lbl{font-weight:800;color:var(--teal-dark);display:block;margin:.9em 0 .2em;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.warnbox{background:#fff7ed;border:1px solid #fdba74;border-radius:10px;padding:10px 12px;margin:.7em 0;font-size:.86rem}
+.warnbox b{color:var(--orange)}
+.linkrow{font-size:.85rem;margin:.3em 0;word-break:break-word}
+/* ---------- generic content ---------- */
+.plain{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin:14px 0;font-size:.92rem}
+.plain h3{color:var(--teal-dark);font-size:1.05rem;margin-top:1.2em}
+.plain h3:first-child{margin-top:0}
+.plain table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.86rem}
+.plain th,.plain td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.plain th{background:var(--teal-light);color:var(--teal-dark)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.plain li{margin:.4em 0}
+.kbd{background:#0f172a;color:#e2e8f0;border-radius:6px;padding:2px 7px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82em;word-break:break-all}
+.tpl{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:14px 16px;font-size:.86rem;white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;z-index:50}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mbox h3{margin-top:0;color:var(--teal-dark)}
+.mbox label{display:block;font-size:.85rem;font-weight:700;margin:14px 0 4px}
+.mbox input[type=text],.mbox input[type=date]{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.95rem}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mrow .btn2{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:.86rem;font-weight:600;color:var(--ink)}
+.mrow .btn2:hover{border-color:var(--teal);color:var(--teal-dark)}
+.mrow .btn2.danger{color:var(--danger);border-color:#fecaca}
+.mrow .btn2.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mclose{float:right;background:none;border:none;font-size:1.5rem;color:var(--muted);line-height:1}
+.mnote{font-size:.8rem;color:var(--muted);margin-top:6px}
+.googlesteps{font-size:.82rem;background:#f1f5f9;border-radius:10px;padding:10px 14px;margin-top:8px}
+.googlesteps li{margin:.3em 0}
+#fbConfig{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:.85rem;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#fff;padding:10px 18px;border-radius:12px;font-size:.85rem;opacity:0;transition:all .3s;z-index:99;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.78rem}
+footer a{color:var(--teal)}
+.duo{display:inline-flex;background:#e2e8f0;border-radius:10px;overflow:hidden;margin-right:8px;vertical-align:middle}
+.duo button{border:none;background:transparent;padding:7px 13px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.duo button.on{background:var(--teal);color:#fff}
+@media print{
+  header.top{background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toolbar,nav.tabs,.filters,.statusbtn,.modal,#toast,.duo{display:none!important}
+  section.page{display:none}
+  section.page.active{display:block}
+  .card,.plain{box-shadow:none;break-inside:avoid}
+  body{font-size:12px}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  header.top{padding-top:14px}
+  .top h1{margin-bottom:4px}
+  .top .sub{margin-bottom:10px}
+  .badge{font-size:.7rem;padding:2px 9px;margin:0 4px 6px 0}
+  .toprow{gap:8px;margin-bottom:12px}
+  .countbox{min-width:0;flex:1 1 100%;padding:9px 13px}
+  .toolbar{gap:6px;padding:12px 0 14px}
+  .toolbar .btn{flex:1 1 calc(50% - 3px);min-width:0;text-align:center;padding:11px 6px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .duo{display:flex;flex:1 1 100%;margin-right:0}
+  .duo button{flex:1;padding:10px 6px;text-align:center}
+  .notice{font-size:.8rem;padding:10px 12px;margin:12px 0}
+  nav.tabs{padding:10px 0 6px}
+  .tab{padding:8px 13px}
+  .cardhead{flex-wrap:wrap;gap:10px;padding:12px}
+  .check{width:30px;height:30px;font-size:1.1rem;margin-top:0}
+  .statusbtn{order:3;margin-left:40px;padding:8px 14px}
+  .ct h3{font-size:.98rem}
+  .stepsbody{font-size:.87rem;padding:2px 12px 14px}
+  details.steps>summary{padding:11px 12px}
+  .plain{padding:14px;font-size:.9rem}
+  .modal{padding:10px}
+  .mbox{padding:16px;max-height:calc(100dvh - 20px);overflow-y:auto}
+  /* iOS не увеличивает шрифт при фокусе, если он 16px и больше */
+  input[type=text],input[type=date],textarea,.notebox{font-size:16px!important}
+  button,.chip,.tab,.check{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Поступление в SDUST · 2027</h1>
+    <p class="sub">Англоязычный бакалавриат · Циндао, Китай · набор сентября 2027</p>
+    <span class="badge">Программа: <b>Mechatronic Engineering</b> (англоязычный аналог АТПП)</span>
+    <span class="badge">Официальное название в Китае: 机械设计制造及其自动化</span>
+    <span class="badge">Квота: <b>100 мест</b> на все англоязычные бакалавриаты</span>
+    <div class="toprow">
+      <div class="countbox" style="flex:2">
+        <div class="lbl">Цель: собрать полный пакет</div>
+        <div class="val" id="countdown">—</div>
+        <div class="hint" id="countdownHint">дата цели: —</div>
+        <div class="progress"><div id="pbar"></div></div>
+        <div class="hint" id="ptext" style="margin-top:5px">0 из 0 документов готово</div>
+      </div>
+      <div class="countbox">
+        <div class="lbl">Дедлайн подачи (факспикет)</div>
+        <div class="val">31 июля 2027</div>
+        <div class="hint">подавать раньше — мест меньше</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="btnSettings">⚙ Настройки</button>
+      <button class="btn" id="btnExport">⬇ Экспорт файла</button>
+      <button class="btn" id="btnImport">⬆ Импорт файла</button>
+      <button class="btn" id="btnSync">☁ Синхронизация</button>
+      <button class="btn primary" onclick="window.print()">🖨 Печать / PDF</button>
+      <div class="duo" id="profileSwitch">
+        <button data-p="a" class="on">Абитуриент 1</button>
+        <button data-p="b">Абитуриент 2</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <b>Как пользоваться.</b> Отмечайте документы галочками — прогресс сохраняется автоматически в этом браузере (localStorage) и отдельно для каждого абитуриента (переключатель сверху). Для переноса на другое устройство — кнопки <b>Экспорт/Импорт файла</b> или <b>Синхронизация</b> через Firebase со входом в ваш Google-аккаунт (разовая бесплатная настройка — инструкция в «Настройках»). Страница полностью офлайн: её можно открыть с телефона, планшета и компьютера, положить на GitHub Pages / Netlify или просто передать файлом.
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-page="checklist">✅ Чек-лист документов</button>
+    <button class="tab" data-page="plan">🗓 План на месяц</button>
+    <button class="tab" data-page="letters">✉ Рекомендательные письма</button>
+    <button class="tab" data-page="scholar">🎓 Стипендии</button>
+    <button class="tab" data-page="contacts">📞 Контакты и ссылки</button>
+  </nav>
+
+  <section class="page active" id="page-checklist">
+    <div class="filters" id="statusFilters">
+      <button class="chip active" data-f="all">Все</button>
+      <button class="chip" data-f="todo">Осталось сделать</button>
+      <button class="chip" data-f="done">Готово</button>
+    </div>
+    <div class="filters" id="catFilters"></div>
+    <div id="cards"></div>
+    <div class="plain" id="afterSubmit">
+      <h3>📦 Что происходит после подачи заявки</h3>
+      <ol>
+        <li><b>~1 неделя</b> — Международный колледж рассматривает заявку (рассматривают по мере поступления, а не в конце срока).</li>
+        <li><b>до 3 недель</b> — выпускают <b>Admission Notice</b> (письмо о зачислении) и форму <b>JW202</b> — их вышлют вам; они нужны для визы.</li>
+        <li><b>Курьером</b> — при необходимости оригиналы документов отправляются в университет (уточните у комиссии).</li>
+        <li><b>Виза X1</b> — оформить в Консульстве КНР (Москва, Санкт-Петербург, Екатеринбург, Иркутск, Владивосток): Admission Notice + JW202 + загранпаспорт + фото + анкета. Виза делается примерно за неделю, планируйте за 1–2 месяца до вылета.</li>
+        <li><b>По приезде</b> — в течение первых 15 дней в Китае пройти медосмотр заново в местном центре охраны здоровья (вузы записывают группой), оформить вид на жительство, оплатить общежитие и страховку (~800 юаней/год).</li>
+        <li><b>Регистрация</b> — начало сентября. При регистрации предъявляются <b>оригиналы всех документов</b>, включая аттестат.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page" id="page-plan"></section>
+  <section class="page" id="page-letters"></section>
+  <section class="page" id="page-scholar"></section>
+  <section class="page" id="page-contacts"></section>
+
+  <footer id="footer"></footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <button class="mclose" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <h3>⚙ Настройки и синхронизация</h3>
+    <label>Дата цели «собрать все документы»</label>
+    <input type="date" id="targetDate">
+    <label>Имя абитуриента 1</label>
+    <input type="text" id="nameA" placeholder="Абитуриент 1">
+    <label>Имя абитуриента 2</label>
+    <input type="text" id="nameB" placeholder="Абитуриент 2">
+    <div class="mrow">
+      <button class="btn2 ok" id="saveSettings">Сохранить</button>
+      <button class="btn2 danger" id="resetData">Сбросить прогресс этого абитуриента</button>
+    </div>
+    <h3 style="margin-top:26px">☁ Синхронизация через Firebase (Google-аккаунт)</h3>
+    <p class="mnote">Прогресс хранится в вашем собственном проекте Firebase (Firestore), вход — через Google-аккаунт. Отметки и заметки автоматически синхронизируются между всеми устройствами, где вы вошли, в реальном времени. Настройка одноразовая и бесплатная (план Spark).</p>
+    <label>Конфигурация проекта (firebaseConfig)</label>
+    <textarea id="fbConfig" rows="5" placeholder='{"apiKey":"AIza…","authDomain":"имя.firebaseapp.com","projectId":"имя","appId":"1:…:web:…"}'></textarea>
+    <div class="mrow">
+      <button class="btn2 ok" id="fbConnect">Подключить Firebase</button>
+      <button class="btn2 ok" id="fbSigninBtn" disabled>Войти через Google</button>
+      <button class="btn2" id="fbSignoutBtn" style="display:none">Выйти из аккаунта</button>
+      <button class="btn2" id="fbPushBtn" disabled>⬆ Выгрузить сейчас</button>
+      <button class="btn2" id="fbPullBtn" disabled>⬇ Загрузить сейчас</button>
+    </div>
+    <div class="mnote" id="fbUserRow" style="display:none">Аккаунт: <b id="fbEmail"></b> — изменения сохраняются в Firebase автоматически.</div>
+    <div class="mnote" id="fbStatus"></div>
+    <div class="googlesteps">
+    <b>Разовая настройка (~7 минут):</b>
+    <ol>
+      <li>Откройте <span class="kbd">console.firebase.google.com</span> → «Создать проект» (бесплатного плана Spark достаточно).</li>
+      <li>Build → Authentication → Get started → Sign-in method → провайдер <b>Google</b> → Включить → Сохранить.</li>
+      <li>Build → Firestore Database → «Создать базу данных» → ближайший регион (например, europe-west) → режим production.</li>
+      <li>⚙ Project settings → Your apps → добавить Web-приложение (иконка &lt;/&gt;) → скопировать объект <b>firebaseConfig</b> (apiKey, authDomain, projectId, appId) → вставить в поле выше → «Подключить Firebase».</li>
+      <li>Authentication → Settings → Authorized domains — добавьте домен, где лежит эта страница (localhost и *.web.app разрешены по умолчанию).</li>
+      <li>Firestore → Rules → вставьте правила ниже → Publish (только вошедшие и только доступ к своей записи).</li>
+    </ol>
+    <pre style="white-space:pre-wrap;font-size:.75rem;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 10px;margin:6px 0">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /checklists/{uid} {
+      allow read, write: if request.auth != null
+                         &amp;&amp; request.auth.uid == uid;
+    }
+  }
+}</pre>
+    Вход через Google работает на http(s)-адресе (Firebase Hosting, GitHub Pages, Netlify, localhost) — из файла <span class="kbd">file://</span> всплывающее окно Google не откроется: для этого случая используйте Экспорт/Импорт файла.</div>
+    <div class="mrow" style="margin-top:16px">
+      <input type="file" id="importFile" accept=".json" style="display:none">
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+/* ================= ДАННЫЕ: полный список документов ================= */
+const CATS=[
+ {id:"apply",name:"Заявка и усиление"},
+ {id:"personal",name:"Личные документы"},
+ {id:"academic",name:"Академические"},
+ {id:"medical",name:"Медицина"},
+ {id:"finance",name:"Финансы"},
+ {id:"lang",name:"Язык"}
+];
+
+const DOCS=[
+/* ---------- ЗАЯВКА ---------- */
+{id:"appform",cat:"apply",req:"req",
+ title:"1. Анкета-заявка (Application Form)",
+ sub:"Онлайн-система подачи: sdust.at0086.cn/student",
+ badges:"Бесплатно · 1–2 часа · подача открывается на набор 2027 — стартовать как можно раньше",
+ steps:[
+  "Создайте аккаунт в системе подачи SDUST: <b>https://sdust.at0086.cn/student</b> (кнопка регистрации). Используйте постоянную электронную почту, которую проверяете каждый день, — туда придут Admission Notice и JW202.",
+  "Заполняйте анкету <b>латиницей, строго как в загранпаспорте</b>: имя, фамилия, дата рождения. Расхождение в одну букву между анкетой, аттестатом и письмами — повод для вопросов комиссии.",
+  "Выберите программу: <b>Mechatronic Engineering — Bachelor, English-taught</b> (англоязычный аналог российского АТПП; китайский оригинал названия — «Mechanical Design, Manufacturing and its Automation» 机械设计制造及其自动化).",
+  "Загрузите цветные сканы всех документов из этого чек-листа (PDF/JPG, 300 dpi). Рекомендательные письма — файлами вида Recommendation_Math_Ivanov_SDUST.pdf.",
+  "Оплатите заявочный взнос и загрузите квитанцию (см. пункт 13).",
+  "Нажмите Submit, сохраните номер заявки и сделайте скриншот заполненной анкеты."
+ ],
+ tips:[
+  "<b>Квота — 100 мест на все англоязычные бакалавриаты мира.</b> Заявки рассматривают по мере поступления: поданный в декабре–январе–феврале пакет имеет заметно больше шансов, чем поданный в июле.",
+  "Рассмотрение занимает около недели; Admission Notice + JW202 выпускают до трёх недель.",
+  "Оригиналы всех документов обязательно предъявляются при регистрации в сентябре — ничего не выбрасывайте.",
+  "Любые вопросы (дедлайны текущего цикла, документы-заменители, альтернативы IELTS) — писать на admission@sdust.edu.cn (шаблон письма — во вкладке «Контакты»)."
+ ],
+ links:[
+  {t:"Система онлайн-подачи SDUST",u:"https://sdust.at0086.cn/student"},
+  {t:"Страница Online Application (Международный колледж)",u:"https://cie.sdust.edu.cn/Studying_in_SDUST/Online_Application.htm"}
+ ]},
+
+{id:"resume",cat:"apply",req:"req",
+ title:"2. Резюме (Resume / CV) на английском",
+ sub:"1–2 страницы, PDF",
+ badges:"Бесплатно · 1 вечер",
+ steps:[
+  "Составьте резюме на английском (1–2 страницы): контакты → цель (Bachelor in Mechatronic Engineering, SDUST) → образование (школа, класс, годы) → олимпиады и конкурсы с местами → проекты и практика (робототехника, электроника, программирование — конкретика с цифрами: что сделано, за сколько, из чего) → навыки и сертификаты → общественная активность.",
+  "Сделайте в Word / Google Docs / Canva и сохраните в PDF. Имя файла: Ivanov_CV_SDUST.pdf.",
+  "Факты должны совпадать с транскриптом и письмами — комиссия смотрит весь пакет целиком."
+ ],
+ tips:[
+  "Не пересказывайте транскрипт («средний балл 4.8» достаточно один раз); резюме — это достижения и проекты.",
+  "Слабые формулировки («активно участвовал») заменяйте измеримыми («собрал робота с обратной связью по току за 6 недель, занял 2-е место на …»)."
+ ],
+ links:[]},
+
+{id:"recletters",cat:"apply",req:"rec",
+ title:"3. Рекомендательные письма ×2 (обязательно по стратегии) + ×1 по желанию",
+ sub:"От учителей математики и физики/информатики (+ классный руководитель)",
+ badges:"Не входят в официальный список, но решают конкурс и стипендии · 1–2 недели на сбор",
+ steps:[
+  "Официальный FAQ SDUST для бакалавриата писем не требует (они обязательны только для магистратуры), но ваш пакет конкурирует в квоте 100 мест и в стипендиальном конкурсе — комиссия та же, поэтому письма прикладываем обязательно. Полная инструкция, шаблоны и реестр полей — в вашем PDF-гайде и во вкладке «Рекомендательные письма» этого сайта.",
+  "Подписанты: учитель математики (письмо №1 — сильная математика и ранг в выпуске), учитель физики или информатики (письмо №2 — лаборатория, проекты, автоматика), классный руководитель (письмо №3 — характер, английский, готовность к жизни в Китае; по желанию).",
+  "Формат: одна страница A4, английский язык, бланк школы с реквизитами, рукописная подпись с должностью, рабочая школьная почта и телефон, круглая печать школы, реальная дата (не старше 6 месяцев к подаче).",
+  "Скан: цветной, 300 dpi, PDF. Имя файла: Recommendation_Math_Ivanov_SDUST.pdf.",
+  "Каждый абитуриент собирает свой собственный комплект — истории в письмах не должны совпадать (в гайде для вас и друга прописаны разные проекты)."
+ ],
+ tips:[
+  "Китайские университеты иногда звонят рекомендателям: каждый факт в письме должен быть настоящим, а учитель — в курсе (он подписывает то, что прочитал).",
+  "Больше четырёх писем не прикладывайте; два письма от одного учителя — не надо."
+ ],
+ links:[
+  {t:"Стандарт CUCAS для рекомендательных писем",u:"https://news.cucas.cn/Admission_Express/Application-Documents-Sample---Standard-for-Applying-Chinese-Universities_3624.html"}
+ ]},
+
+{id:"photos",cat:"apply",req:"req",
+ title:"4. Фотографии (бумажные + электронные)",
+ sub:"6 шт. 35×45 мм, белый фон + файл для загрузки",
+ badges:"300–600 ₽ · 15 минут · любой фотосалон",
+ steps:[
+  "Сделайте в фотосалоне 6 бумажных фото 35×45 мм на белом фоне (матовые) — они пойдут в форму медосмотра и другие бумажные формуляры.",
+  "Попросите тот же файл в электронном виде (JPEG, белый фон, несколько сотен КБ) — для анкеты и системы подачи.",
+  "Фото свежие, анфас, без головных уборов и тёмных очков; деловой или нейтральный внешний вид."
+ ],
+ tips:["Фото должно быть одинаковым на медформе и в анкете — делайте всё из одной съёмки.","Не вклеивайте фото в медформу сами: его закрепляет печатью клиника (см. пункт 11)."],
+ links:[]},
+
+{id:"studyplan",cat:"apply",req:"opt",
+ title:"5. Мотивационная часть / Study Plan (опционально)",
+ sub:"300–500 слов на английском — усиливает стипендиальный конкурс",
+ badges:"Бесплатно · 1 вечер",
+ steps:[
+  "Официально для бакалавриата SDUST study plan не требуется (он есть в списке только у магистратуры), но для стипендиальных заявок (SDUST Scholarship, городские и провинциальные) короткий план учёбы усиливает пакет.",
+  "Структура: почему именно автоматизация/мехатроника → почему SDUST и Циндао → что планируете делать в университете (лаборатории, конкурсы, китайский язык) → цель после выпуска (магистратура по Control Theory & Control Engineering, работа в промышленности).",
+  "0,5–1 страница, PDF: Ivanov_StudyPlan_SDUST.pdf."
+ ],
+ tips:["Не копируйте мотивационные тексты из интернета — комиссия читает сотни заявок; конкретика про вашу школу и проекты сильнее общих слов."],
+ links:[]},
+
+/* ---------- ЛИЧНЫЕ ДОКУМЕНТЫ ---------- */
+{id:"passport",cat:"personal",req:"req",
+ title:"6. Загранпаспорт + копия страницы с фото",
+ sub:"Срок действия — минимум 6 месяцев на момент подачи; лучше — до конца обучения",
+ badges:"Новый: 6 000 ₽ (10 лет) / 2 000 ₽ (5 лет) · до 30 дней",
+ steps:[
+  "Проверьте срок действия паспорта. Для подачи нужен запас минимум 6 месяцев; практически удобно иметь действие до ~2031–2032 (конец 4-летнего обучения), иначе придётся обновлять паспорт уже в Китае.",
+  "Если срок короткий — оформите новый загранпаспорт немедленно: Госуслуги → МВД «Оформление загранпаспорта» (госпошлина 6 000 ₽ за 10-летний, 2 000 ₽ за 5-летний; при оплате на Госуслугах действует скидка 30%). Срок изготовления — до 30 дней по месту регистрации (до 3 месяцев по месту пребывания).",
+  "Скан для заявки: разворот с фото, цветной, 300 dpi, весь текст читается."
+ ],
+ tips:["Паспорт нужен ещё до подачи: по нему бронируется IELTS и открывается банковский перевод — паспорт должен быть на руках в первую неделю сбора.","Если оба абитуриента делают паспорт одновременно, записывайтесь на разные дни подачи документов."],
+ links:[
+  {t:"Госуслуги: загранпаспорт",u:"https://www.gosuslugi.ru/10067/1"}
+ ]},
+
+{id:"police",cat:"personal",req:"req",
+ title:"7. Справка об отсутствии судимости + апостиль + перевод",
+ sub:"Новое требование SDUST (с факспикета 2024). Заказать в ПЕРВЫЙ же день — это самый долгий документ",
+ badges:"Справка бесплатно · апостиль 2 500 ₽ · суммарно до 35 дней",
+ steps:[
+  "<b>День 1:</b> Госуслуги → «Получение справки об отсутствии судимости» (услуга МВД, бесплатная). Срок изготовления — до 30 календарных дней (на практике часто 1–2 недели).",
+  "Сразу же оформите <b>апостиль</b>: на Госуслугах можно заказать справку сразу с апостилем, либо отдельной заявкой «Проставление апостиля МВД» — госпошлина 2 500 ₽, апостиль готовится около 5 рабочих дней. Итого на справку с апостилем закладывайте до 35 дней.",
+  "Когда справка готова — заберите её (МВД/МФЦ по выбору в заявке) и сразу несите в бюро переводов + нотариусу: заверенный перевод на английский, 1–3 дня, ~1 000–2 000 ₽.",
+  "Скан (справка + апостиль + перевод) — в заявку; <b>оригинал с апостилем везите с собой в Китай</b>."
+ ],
+ tips:[
+  "Справка должна быть свежей: университеты принимают документы, выданные в пределах ~6 месяцев до подачи. Если пакет уйдёт в январе–феврале — январская справка подходит идеально.",
+  "Не путайте: для китайской визы X1 справка о судимости формально не нужна — она нужна именно вузу при подаче."
+ ],
+ links:[
+  {t:"Госуслуги: справка о судимости",u:"https://www.gosuslugi.ru/help/faq/criminal_certificate/100119"},
+  {t:"Госуслуги: апостиль МВД",u:"https://www.gosuslugi.ru/newsearch/apostil-mvd"}
+ ]},
+
+{id:"birthcert",cat:"personal",req:"opt",
+ title:"8. Свидетельство о рождении — копия + перевод (опционально)",
+ sub:"Страховка от вопросов о возрасте",
+ badges:"1 000–2 000 ₽ · 1–2 дня",
+ steps:[
+  "Формального требования нет, но по правилам китайских вузов абитуриенту должно исполниться 18 лет к моменту зачисления. Если к сентябрю 2027 вам уже 18 — вопрос закрыт, но копию свидетельства о рождении с нотариально заверенным переводом полезно приложить «на всякий случай».",
+  "Перевод + нотариальное заверение в любом бюро переводов при нотариусе."
+ ],
+ tips:["Если одному из вас будет меньше 18 на момент зачисления — обязательно уточните у комиссии процедуру согласия опекунов (шаблон письма — во вкладке «Контакты», вопрос №2)."],
+ links:[]},
+
+/* ---------- АКАДЕМИЧЕСКИЕ ---------- */
+{id:"diploma",cat:"academic",req:"req",
+ title:"9. Аттестат о среднем образовании (или справка об обучении) + перевод",
+ sub:"Если выпуск только летом 2027 — временно справка из школы",
+ badges:"Справка из школы бесплатно · нотариальный перевод 2 500–5 000 ₽ · 1–3 дня",
+ steps:[
+  "<b>Если аттестат уже на руках:</b> сделайте цветной скан всех страниц (включая приложение с оценками) и нотариально заверенный перевод на английский (бюро переводов при нотариусе: 2 500–5 000 ₽, 1–3 дня).",
+  "<b>Если вы выпускаетесь в 2027:</b> возьмите в школе справку об обучении с текущими оценками и подтверждением, что выпуск — в июне 2027 (ставится печать и подпись директора; попросите сделать её на английском или сразу отдайте на перевод).",
+  "Письмом в комиссию подтвердите, что справку примут вместо аттестата на этапе подачи (вопрос №3 шаблона письма), а оригинал аттестата вы предъявите при регистрации в сентябре.",
+  "После выдачи аттестата — обновите скан и перевод, чтобы к регистрации всё совпадало."
+ ],
+ tips:["Апостиль на аттестат по официальному списку SDUST не требуется — достаточно нотариального перевода (оригиналы не на английском/китайском заверяются переводом).","Если поступление — вторая попытка после выпуска: используйте реальный аттестат, никакой «справки»."],
+ links:[]},
+
+{id:"transcript",cat:"academic",req:"req",
+ title:"10. Выписка оценок (Transcript) + перевод",
+ sub:"Оценки за 10–11 классы по полугодиям, с печатью школы",
+ badges:"Бесплатно · школа 1–3 дня + перевод 1–3 дня",
+ steps:[
+  "Запросите в учебной части школы выписку (ведомость) с оценками за все полугодия 10 и 11 классов по всем предметам — с подписью директора и гербовой печатью.",
+  "Сделайте нотариально заверенный перевод на английский (вместе с аттестатом обычно выходит 5 000–8 000 ₽ за оба документа).",
+  "Цветной скан (русский лист + перевод) — в заявку."
+ ],
+ tips:["Просите сразу и выписку, и справку об обучении одним походом — в декабре школы доступны, а в июне на них очередь.","В транскрипте имя ученика должно совпадать с паспортом (латиницей — в переводе)."],
+ links:[]},
+
+/* ---------- МЕДИЦИНА ---------- */
+{id:"medical",cat:"medical",req:"req",
+ title:"11. Медкомиссия по форме Foreigner Physical Examination Form",
+ sub:"Бланк на английском/китайском, обязательные анализы и печати",
+ badges:"5 000–15 000 ₽ · 1–4 дня · действует 6 месяцев",
+ steps:[
+  "Скачайте бланк Foreigner Physical Examination Form (外国人体格检查表) — он есть в Центре загрузок Международного колледжа SDUST или запросите у admission@sdust.edu.cn. Первую страницу (личные данные) можно заполнить дома.",
+  "Найдите медицинский центр, который делает «медкомиссию для учёбы/визы в Китай» по китайской форме (Москва, Санкт-Петербург, крупные города — есть клиники полного цикла с готовым пакетом анализов). Альтернатива — государственная больница: заключение частной клиники без опыта китайских форм может попросить нотариального заверения.",
+  "Обязательный объём: флюорография/рентген грудной клетки с заключением; ЭКГ; анализы крови (ВИЧ, сифилис — с приложением бланков результатов); физикальный осмотр (рост, вес, давление, зрение, ЛОР, кожа, лимфоузлы, сердце, лёгкие, живот, позвоночник, конечности); анамнез — ответ по КАЖДОЙ строке, пустых граф быть не должно (нет — пишется «No»/«Normal»).",
+  "Требования к оформлению: ваше фото вклеивается в правый верхний угол и закрепляется печатью медучреждения; в конце бланка — заключение врача, подпись и официальная печать больницы; к форме прилагаются результаты (рентген-заключение, ЭКГ, анализы).",
+  "Сделайте скан заполненной формы вместе с приложениями — в заявку; <b>оригинал везите с собой</b>."
+ ],
+ tips:[
+  "<b>Форма действует 6 месяцев со дня выдачи.</b> Не проходите комиссию «про запас»: если подаёте заявку в январе, форма истечёт к июлю. Стратегия: (а) подать пакет в январе–феврале без медформы, уточнив письмом, можно ли догрузить её весной; или (б) пройти комиссию непосредственно перед подачей. При регистрации в Китае медосмотр всё равно проходят заново в местном центре.",
+  "Графа «группа крови» — узнайте заранее или сделайте экспресс-анализ.",
+  "Натощак в день сдачи крови; берите с собой фото и паспорт."
+ ],
+ links:[
+  {t:"Гид по медосмотру для учёбы в Китае (studyu.org)",u:"https://www.studyu.org/blog-medosmotr-dlya-ucheby-v-kitae"},
+  {t:"Центр загрузок Международного колледжа SDUST (формы)",u:"https://cie.sdust.edu.cn/info/1081/1362.htm"}
+ ]},
+
+/* ---------- ФИНАНСЫ ---------- */
+{id:"bankletter",cat:"finance",req:"req",
+ title:"12. Банковская справка (Financial Statement)",
+ sub:"Подтверждение финансовой состоятельности — обычно на первый год",
+ badges:"0–2 000 ₽ · 1–7 дней",
+ steps:[
+  "Ориентир по сумме: первый год обучения и жизни — около 30–35 тысяч юаней (обучение 18 000 + общежитие 3 500–13 000 + страховка и жизнь). Практично показать на счёте эквивалент от ~500 000 ₽; точную минимальную сумму подтвердите письмом в комиссию (добавьте вопрос в шаблон).",
+  "Закажите в своём банке (Сбер, ВТБ, Т-Банк, Альфа и др.) справку о наличии счёта и остатке средств. Многие банки делают её сразу на английском — просите именно EN-версию, тогда перевод не нужен.",
+  "Если счёт на родителя — приложите спонсорское письмо (короткое заявление, что родитель финансирует обучение, подписанное) и его перевод.",
+  "Справка может быть на русском + нотариальный перевод — но EN-версия от банка проще и чище."
+ ],
+ tips:["Справка тоже «стареет» — делайте её в последнюю неделю перед подачей.","Крупное поступление на счёт за день до выписки вызывает вопросы банковского комплаенса — держите средства заранее."],
+ links:[]},
+
+{id:"fee",cat:"finance",req:"req",
+ title:"13. Оплата заявочного взноса 600 юаней (или 95 USD) + квитанция",
+ sub:"SWIFT-перевод в Agricultural Bank of China (Qingdao ETDZ branch)",
+ badges:"600 RMB ≈ 7–9 тыс ₽ + комиссия банка 1–5% · перевод 1–14 дней · НЕ возвращается",
+ steps:[
+  "Получите точные банковские реквизиты университета: они публикуются в системе подачи sdust.at0086.cn/student и/или высылаются комиссией по запросу (принимающий банк — Agricultural Bank of China, Qingdao ETDZ branch; получатель — Shandong University of Science and Technology).",
+  "Откройте юаневый перевод в своём банке: SWIFT-перевод в CNY из России реально делают ВТБ (комиссия ~2% для физлиц), также Сбер, Т-Банк, Газпромбанк и другие — уточните у своего. Комиссия 1–5%, срок от 1 до 14 дней — закладывайте на это неделю.",
+  "<b>Предпочитайте юани, а не 95 USD:</b> долларовые переводы из России часто блокируются банками-корреспондентами; юаневые проходят стабильнее.",
+  "В назначении платежа: «Application fee + имя абитуриента латиницей как в паспорте + номер заявки» (номер появится после заполнения анкеты — заполняйте анкету до оплаты).",
+  "Сохраните подтверждение перевода (SWIFT-confirmation/чек) и загрузите его в заявку как Receipt of Application Fee."
+ ],
+ tips:["Взнос невозвратный при любом решении комиссии — не переводите его, пока не проверили комплект документов.","Первый перевод можно сделать с запасом на комиссию обоих абитуриентов, но лучше два отдельных платежа с именами каждого — комиссии проще сопоставить."],
+ links:[
+  {t:"FAQ Международного колледжа (условия оплаты)",u:"https://ciecn.sdust.edu.cn/lxkd/cjwt.htm"}
+ ]},
+
+/* ---------- ЯЗЫК ---------- */
+{id:"ielts",cat:"lang",req:"req",
+ title:"14. Сертификат английского: IELTS ≥ 6.0 или TOEFL iBT ≥ 80",
+ sub:"Официальное требование для англоязычных программ (не носителям языка)",
+ badges:"≈ 250–350 USD в эквиваленте · регистрация за 2–4 недели · результат 1–13 дней",
+ steps:[
+  "<b>В России IELTS не проводится с марта 2022</b>, IELTS Online из России тоже недоступен (TOEFL — та же история). Ближайшие центры: <b>Казахстан (Алматы, Астана — IDP/InterPress), Армения (Ереван), Грузия (Тбилиси), Кыргызстан (Бишкек), Узбекистан (Ташкент)</b>. До Алматы и Еревана из большинства городов России — прямые рейсы, поездка на 2–3 дня.",
+  "Найдите дату на ielts.org/test-centres → зарегистрируйтесь онлайн (нужен загранпаспорт). Регистрация закрывается за ~2 недели, популярные даты разлетаются — бронируйте сразу, как выбрали город.",
+  "Выбирайте <b>IELTS on computer</b> (кроме письма на бумаге всё на компьютере) — официальный результат через 1–5 дней. Электронный результат (TRF) можно сразу загрузить в заявку.",
+  "Если поездка пока невозможна — письмом спросите комиссию: примут ли собственный тест/собеседование или отложенную загрузку сертификата (вопрос №5 в шаблоне письма). Ответ сохраняйте — официальная переписка ваш аргумент."
+ ],
+ tips:[
+  "Цель — Academic-модуль, Overall 6.0 (по разделам обычно не ниже 5.5; уточните письмом).",
+  "Если результат не успеет к подаче — укажите в заявке запланированную дату экзамена и догрузите сертификат, предварительно согласовав это письмом.",
+  "Начните готовиться уже сейчас: узкие места обычно Writing и Speaking. Есть 4–8 недель — реалистично поднять балл на 0.5–1.0."
+ ],
+ links:[
+  {t:"Поиск центров IELTS (официальный сайт)",u:"https://ielts.org/test-centres"},
+  {t:"Где сдать IELTS/TOEFL россиянам в 2026 (обзор)",u:"https://travel.yandex.ru/journal/ielts-toefl"}
+ ]}
+];
+</script>
+<script>
+/* ================= КОНТЕНТ ВКЛАДОК ================= */
+const PLAN_HTML=`
+<div class="plain">
+<h3>🗓 План на месяц: 3 декабря → 3 января</h3>
+<p>Порядок выстроен по срокам изготовления: самые долгие документы (справка о судимости с апостилем, загранпаспорт, запись на IELTS) — в первую неделю, быстрые бумаги — во вторую, подача — в четвёртую с буфером. Каждый пункт сверяется с чек-листом. Напоминание: комплект собирается <b>у каждого абитуриента свой</b> (документы, письма, сканы), а плата и поездка на экзамен планируются вдвоём.</p>
+</div>
+<div class="plain">
+<h3>Неделя 1 (3–9 декабря): запускаем долгие процессы</h3>
+<ol>
+<li><b>День 1 — заказать справку об отсутствии судимости с апостилем</b> через Госуслуги (до 35 дней — это критический путь всего плана).</li>
+<li>Проверить загранпаспорта обоих: срок действия и пустые страницы. Если надо менять — подать заявление на Госуслугах немедленно.</li>
+<li>Написать письмо в комиссию admission@sdust.edu.cn по шаблону (вкладка «Контакты»): дедлайны набора 2027, документы-заменители аттестата, альтернативы IELTS, минимальная сумма финансовой справки.</li>
+<li>Выбрать город и дату IELTS (Алматы / Астана / Ереван), забронировать экзамен и билеты; регистрация по загранпаспорту.</li>
+<li>Заказать в школе справку об обучении и выписку оценок за 10–11 классы (с печатью и подписью директора).</li>
+<li>Договориться с учителями (математика; физика или информатика; классный руководитель) о письмах: показать ваш PDF-гайд, согласовать сроки и печать школы.</li>
+</ol>
+</div>
+<div class="plain">
+<h3>Неделя 2 (10–16 декабря): бумаги и письма</h3>
+<ol>
+<li>Сделать нотариально заверенные переводы на английский: справка из школы, выписка оценок, свидетельство о рождении (перевод приходит справки о судимости — позже).</li>
+<li>Написать резюме на английском (1 вечер на каждого).</li>
+<li>Персонализировать письма по гайду: собрать реальные факты (ранг, олимпиады, проекты), синхронизировать английский текст с русским переводом, отдать учителям на чтение и подпись, поставить печать школы.</li>
+<li>Заказать банковскую справку на английском (остаток счёта).</li>
+<li>Сфотографироваться: 6 шт. 35×45 мм + электронная версия.</li>
+</ol>
+</div>
+<div class="plain">
+<h3>Неделя 3 (17–23 декабря): система подачи и деньги</h3>
+<ol>
+<li>Получить справку о судимости (если пришла) → сразу апостиль → перевод.</li>
+<li>Зарегистрировать аккаунты на sdust.at0086.cn/student, заполнить анкеты (имя как в паспорте!), сохранить номера заявок.</li>
+<li>Уточнить реквизиты для оплаты взноса и провести юаневый SWIFT-перевод (600 RMB на каждого; комиссия 1–5%, идёт до 14 дней — не оставляйте на последнюю неделю).</li>
+<li>Решить вопрос с медкомиссией: согласовать с комиссией догрузку формы весной ИЛИ записаться на медосмотр сейчас (помните: форма действует 6 месяцев).</li>
+<li>Начать подготовку к IELTS (если экзамен в январе).</li>
+</ol>
+</div>
+<div class="plain">
+<h3>Неделя 4 (24 декабря — 3 января): сборка и отправка</h3>
+<ol>
+<li>Проверить все сканы: цветные, 300 dpi, читаемые; имена файлов по схеме из гайда; имена латиницей точно как в паспорте.</li>
+<li>Получить квитанции об оплате взноса и загрузить их в заявки.</li>
+<li>Загрузить полный комплект документов в систему подачи, вычитать анкеты, отправить.</li>
+<li>Сдать IELTS (если едете в начале января — результат on computer через 1–5 дней) и догрузить сертификаты.</li>
+<li>Оставить буфер: задержки переводов и справок закрываются резервной неделей.</li>
+</ol>
+</div>
+<div class="plain">
+<h3>После подачи (январь–сентябрь 2027)</h3>
+<ol>
+<li><b>~1 неделя</b> — рассмотрение заявки; <b>до 3 недель</b> — Admission Notice + форма JW202.</li>
+<li><b>Февраль–май</b> — при необходимости догрузить медформу и сертификат IELTS; подать на стипендии (вкладка «Стипендии»: CGS до 1 марта, SDUST Scholarship до 30 июля).</li>
+<li><b>Лето</b> — получить оригиналы писем (курьером), оформить визу X1 в Консульстве КНР, купить билеты.</li>
+<li><b>Сентябрь</b> — регистрация с оригиналами всех документов; медосмотр в Китае в первые 15 дней; вид на жительство.</li>
+</ol>
+</div>`;
+
+const LETTERS_HTML=`
+<div class="plain">
+<h3>Почему письма — ваш главный козырь</h3>
+<p>В официальном списке документов бакалавриата SDUST рекомендательных писем нет (они обязательны только для магистратуры — так прямо написано в FAQ Международного колледжа). Но заявки всех абитуриентов с почти одинаковыми аттестатами комиссия различает именно по «необязательным» материалам: резюме, мотивации и письмам. Те же материалы рассматриваются в стипендиальном конкурсе — то есть письмо учителя работает дважды: при зачислении и при распределении скидок на обучение. Поэтому стратегия: <b>два письма прикладываем обязательно, третье — по желанию</b>, всё в правильной форме.</p>
+<p>Ваша полная версия с шаблонами писем и реестром полей — в PDF-гайде <b>SDUST_recommendation_letters_guide_RU.pdf</b>. Ниже — выжимка, которую удобно держать перед глазами.</p>
+</div>
+<div class="plain">
+<h3>Кто подписывает письма</h3>
+<div class="tablewrap"><table>
+<tr><th>Письмо</th><th>Подписант</th><th>Что доказывает комиссии</th></tr>
+<tr><td>№1</td><td>Учитель математики</td><td>Сильная математика и инженерный склад ума, ранг в выпуске</td></tr>
+<tr><td>№2</td><td>Учитель физики или информатики</td><td>Практические навыки: лаборатория, робототехника, программирование</td></tr>
+<tr><td>№3 (по желанию)</td><td>Классный руководитель</td><td>Характер, дисциплина, английский, готовность к жизни в Китае</td></tr>
+</table></div>
+<ul>
+<li>Больше четырёх писем не прикладывать; два письма от одного учителя — нельзя (видно по стилю и фактам).</li>
+<li>Не просить письмо у человека, который вас не учил: комиссия может позвонить, и каждый факт должен подтверждаться.</li>
+<li>Учитель подписывает только то, что прочитал и понял: в гайде к каждому письму приложен русский перевод для подписанта.</li>
+</ul>
+</div>
+<div class="plain">
+<h3>Требования к форме письма</h3>
+<ul>
+<li><b>Одна страница A4</b>, английский язык (русский текст идёт приложением только для подписанта).</li>
+<li><b>Бланк школы</b> с шапкой-реквизитами: полное название школы, адрес, телефон, электронная почта.</li>
+<li>Адресат: Admission Committee, International College, Shandong University of Science and Technology.</li>
+<li><b>Рукописная подпись</b> с указанием должности, имени и школы рекомендателя (только печатная подпись — нарушение стандарта CUCAS).</li>
+<li>Рабочая <b>школьная почта и телефон</b> рекомендателя (не gmail) — комиссия может звонить.</li>
+<li><b>Круглая печать школы</b> рядом с подписью или в углу листа.</li>
+<li>Реальная дата, не старше 6 месяцев к подаче; идеально — весна года выпуска.</li>
+<li>Имя ученика — точно как в паспорте (латиницей), одинаково во всех письмах.</li>
+<li>Скан: цветной, 300 dpi, PDF; имя файла Recommendation_Math_Ivanov_SDUST.pdf.</li>
+</ul>
+</div>
+<div class="plain">
+<h3>Структура идеального письма (5 абзацев)</h3>
+<ol>
+<li><b>Представление:</b> должность, предмет, сколько лет и в каком качестве знает ученика + сравнительное утверждение («один из пяти сильнейших за мою карьеру», «верхние 5–10 процентов из N выпускников»). Сравнения комиссия любит: они калибруют ученика относительно других.</li>
+<li><b>Доказательства «факт → наблюдение → вывод»:</b> конкретная задача по математике с проверкой границ применимости формулы / лабораторная работа, где ученик отделил систематическую ошибку от случайной, / самостоятельная реализация обратной связи в проекте.</li>
+<li><b>Второе доказательство</b> из другой сферы (проект, олимпиада, соревнование) с числами: сроки, команда, результат.</li>
+<li><b>Характер и английский:</b> дисциплина, любознательность, реальные сертификаты и практика языка.</li>
+<li><b>«Посадка»:</b> почему именно Mechatronic Engineering в SDUST в Циндао отвечает интересам ученика + безусловная рекомендация и готовность ответить на вопросы комиссии.</li>
+</ol>
+<p>Чего не должно быть: пересказа транскрипта (средний балл — один раз фоном), пустых прилагательных («талантливый, умный, целеустремлённый») без фактов, голоса мотивационного письма от первого лица, одинакового «голоса» у всех трёх писем.</p>
+</div>
+<div class="plain">
+<h3>Персонализация за 7 шагов</h3>
+<ol>
+<li>Выбрать рекомендателей и согласовать план: письмо, сроки, печать.</li>
+<li>Подставить имена и реквизиты: ученик, учитель, школа, город, контакты, дата.</li>
+<li>Вставить реальные цифры: оценки, баллы экзаменов, ранг в выпуске, олимпиады.</li>
+<li>Проверить проект/историю: если был другой проект — заменить рассказ целиком, сохранив структуру «факт → наблюдение → вывод».</li>
+<li>Подставить реальные экзамены и сертификаты английского (IELTS/TOEFL или школьный сертификат).</li>
+<li>Синхронизировать русский перевод: каждая правка английского текста повторяется в русской версии.</li>
+<li>Учитель читает перевод, правит по смыслу, подписывает обе версии и ставит печать.</li>
+</ol>
+<p><b>Сильные факты</b> — конкретика с числами: «верхние 5 процентов из 140 выпускников», «92 балла из 100», «2-е место на региональном этапе олимпиады», «четыре недели замеров». <b>Слабые</b> — общие слова. Если факта нет — удалить поле вместе с зависящей фразой, не выдумывать. Перед подписанием: поиск по символу <span class="kbd">【</span> — пустых заглушек не оставить. В английских письмах местоимения <span class="kbd">[he] [his] [him]</span> меняются на she/her/her, если абитуриент — девушка.</p>
+</div>`;
+
+const SCHOLAR_HTML=`
+<div class="plain">
+<h3>🎓 Стипендии для поступающих в SDUST (набор 2027)</h3>
+<p>Заявка одна и та же — стипендиальные конкурсы рассматривают тот же пакет документов, поэтому сильные письма и резюме работают и здесь. Даты ниже — по факспикету 2024 года, перед подачей сверяйте письмом с комиссией: даты ежегодно сдвигаются.</p>
+<div class="tablewrap"><table>
+<tr><th>Стипендия</th><th>Что покрывает</th><th>Дедлайн</th></tr>
+<tr><td>Chinese Government Scholarship (через campuschina.org, агентство 10424)</td><td>Полное: обучение, общежитие, стипендия</td><td><b>1 марта 2027</b></td></tr>
+<tr><td>Shandong Government Scholarship (провинциальная)</td><td>Частичная</td><td>1 июня 2027</td></tr>
+<tr><td>Qingdao Government Scholarship (городская)</td><td>Частичная</td><td>10 июля 2027</td></tr>
+<tr><td>Qingdao West Coast New Area «One Belt One Road» (районная)</td><td>Частичная</td><td>1 июля 2027</td></tr>
+<tr><td>SDUST Scholarship (университетская)</td><td>100% / 50% / 5 000 RMB от платы за обучение, на 4 года</td><td>30 июля 2027</td></tr>
+</table></div>
+<p><b>Важно:</b> если цель — Chinese Government Scholarship (полное покрытие), весь пакет (письма, резюме) должен быть готов уже к декабрю–январю: подача CGS закрывается 1 марта, а вам ещё нужно пройти собственный отбор вуза. Решение по университетской стипендии принимает тот же Международный колледж, который рассматривает поступление, — поэтому пакет подаётся один, сразу максимально сильный.</p>
+</div>
+<div class="plain">
+<h3>Сколько стоит первый год (ориентир по факспикету)</h3>
+<div class="tablewrap"><table>
+<tr><th>Статья</th><th>Стоимость</th></tr>
+<tr><td>Обучение (англоязычный инженерный бакалавриат)</td><td>18 000 юаней / год</td></tr>
+<tr><td>Общежитие кампуса Циндао</td><td>3 500 (четырёхместное) — 13 000 (одноместное) юаней / год</td></tr>
+<tr><td>Медицинская страховка</td><td>800 юаней / год</td></tr>
+<tr><td>Первичный медосмотр для вида на жительство</td><td>~700 юаней</td></tr>
+<tr><td><b>Итого первый год с бытом</b></td><td><b>~30 000–35 000 юаней</b></td></tr>
+</table></div>
+</div>`;
+
+const CONTACTS_HTML=`
+<div class="plain">
+<h3>📞 Ключевые контакты</h3>
+<ul>
+<li><b>Приёмная комиссия Международного колледжа SDUST:</b> <a href="mailto:admission@sdust.edu.cn">admission@sdust.edu.cn</a> — отвечают на английском, обычно несколько рабочих дней. Любые уточнения — только письменно и с сохранением переписки.</li>
+<li>Телефон: +86-532-86057907 · Факс: +86-532-86057187</li>
+<li>Адрес: International College, Shandong University of Science and Technology, 579 Qianwangang Road, Huangdao District, Qingdao, Shandong Province, P.R. China, 266590</li>
+<li><b>Система подачи заявки:</b> <a href="https://sdust.at0086.cn/student" target="_blank" rel="noopener">https://sdust.at0086.cn/student</a></li>
+</ul>
+</div>
+<div class="plain">
+<h3>✉ Шаблон первого письма в приёмную комиссию</h3>
+<p>Отправьте в ближайшие дни (до того как приём набора 2027 раскрутится и на комиссию обрушится поток вопросов). Замените поля 【…】. Пункты (1)–(5) закрывают все спорные вопросы вашего пакета.</p>
+<div class="tpl" id="emailTpl">Subject: Questions about the English-taught bachelor programme intake 2027
+
+Dear Sir or Madam,
+
+My name is 【name】, I am a final-year high school student from Russia (born 【date】), and I plan to apply to the English-taught bachelor programme in Mechatronic Engineering at SDUST for the September 2027 intake. Two of us from the same school are applying together.
+
+Could you kindly clarify: (1) the application deadlines and the list of required documents for the 2027 intake; (2) whether applicants younger than 18 at registration are accepted and what additional documents are needed; (3) what school-issued certificate of studies may replace the final diploma at the application stage; (4) which scholarships are available for first-year international bachelor students and their deadlines; (5) whether the IELTS 6.0 score is strictly required at submission, or an alternative is possible (the university's own English test or interview, or a later upload of the certificate), since IELTS is not administered in Russia and we plan to take it in Kazakhstan.
+
+Thank you very much for your time. I look forward to your reply.
+
+Yours sincerely,
+【name】 · 【e-mail】 · 【phone】</div>
+<div class="mrow"><button class="btn2" id="copyTpl" style="margin-top:10px">📋 Скопировать шаблон</button></div>
+</div>
+<div class="plain">
+<h3>🔗 Все источники (открыты 3 декабря 2026)</h3>
+<h3 style="font-size:.95rem">Официальные страницы SDUST</h3>
+<ul>
+<li>FAQ Международного колледжа — официальный список документов и языковые требования: <a href="https://ciecn.sdust.edu.cn/lxkd/cjwt.htm" target="_blank" rel="noopener">ciecn.sdust.edu.cn/lxkd/cjwt.htm</a></li>
+<li>Каталог программ бакалавриата для иностранцев: <a href="https://cie.sdust.edu.cn/Education/Undergraduate.htm" target="_blank" rel="noopener">cie.sdust.edu.cn/Education/Undergraduate.htm</a></li>
+<li>Страница Online Application: <a href="https://cie.sdust.edu.cn/Studying_in_SDUST/Online_Application.htm" target="_blank" rel="noopener">cie.sdust.edu.cn/Studying_in_SDUST/Online_Application.htm</a></li>
+<li>Официальный буклет Study at SDUST: <a href="https://cie.sdust.edu.cn/SDUST2022.pdf" target="_blank" rel="noopener">cie.sdust.edu.cn/SDUST2022.pdf</a></li>
+<li>Факспикет SDUST для партнёрских вузов (ред. октябрь 2024: 6 англоязычных программ, квота 100 мест, non-criminal record, дедлайны стипендий): <a href="https://www.th-rosenheim.de/fileadmin/abteilungen_und_einrichtungen/international_office/Dokumente/Partner-HS_Factsheets/CN_SDUST_Admission.pdf" target="_blank" rel="noopener">th-rosenheim.de/…/CN_SDUST_Admission.pdf</a></li>
+<li>Центр загрузок Международного колледжа (формы стипендий Циндао): <a href="https://cie.sdust.edu.cn/info/1081/1362.htm" target="_blank" rel="noopener">cie.sdust.edu.cn/info/1081/1362.htm</a></li>
+<li>Каталог SDUST на CUCAS: <a href="https://sdust.cucas.cn/program/" target="_blank" rel="noopener">sdust.cucas.cn/program/</a> · страница на SICAS: <a href="https://www.sicas.cn/school/103/index.shtml" target="_blank" rel="noopener">sicas.cn/school/103/index.shtml</a></li>
+</ul>
+<h3 style="font-size:.95rem">Российская сторона</h3>
+<ul>
+<li>Госуслуги — справка об отсутствии судимости: <a href="https://www.gosuslugi.ru/help/faq/criminal_certificate/100119" target="_blank" rel="noopener">gosuslugi.ru/help/faq/criminal_certificate/100119</a></li>
+<li>Госуслуги — апостиль МВД (2 500 ₽, ~5 рабочих дней): <a href="https://www.gosuslugi.ru/newsearch/apostil-mvd" target="_blank" rel="noopener">gosuslugi.ru/newsearch/apostil-mvd</a></li>
+<li>Госуслуги — загранпаспорт: <a href="https://www.gosuslugi.ru/10067/1" target="_blank" rel="noopener">gosuslugi.ru/10067/1</a></li>
+<li>Поиск центров IELTS: <a href="https://ielts.org/test-centres" target="_blank" rel="noopener">ielts.org/test-centres</a> (обзор для россиян: <a href="https://travel.yandex.ru/journal/ielts-toefl" target="_blank" rel="noopener">travel.yandex.ru/journal/ielts-toefl</a>)</li>
+<li>Гид по медосмотру для учёбы в Китае: <a href="https://www.studyu.org/blog-medosmotr-dlya-ucheby-v-kitae" target="_blank" rel="noopener">studyu.org/blog-medosmotr-dlya-ucheby-v-kitae</a></li>
+</ul>
+<p class="mnote">Даты и суммы (дедлайн 31 июля 2027, квота 100 мест, плата 18 000 юаней/год, взнос 600 RMB / 95 USD) взяты из официального FAQ SDUST и факспикета 2024 года. Перед отправкой заявки один раз подтвердите их письмом в комиссию — так вы работаете по актуальным условиям набора 2027.</p>
+</div>`;
+</script>
+<style>
+.card:not(.done) .check{color:transparent}
+.notebox{width:100%;min-height:56px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:.85rem;margin-top:4px;resize:vertical}
+.linkrow a{word-break:break-all}
+</style>
+<script>
+/* ================= ЛОГИКА ПРИЛОЖЕНИЯ ================= */
+const LSKEY="sdust_checklist_v2", FBKEY="sdust_fbconfig_v2";
+const DEFAULT_TARGET="2027-01-03";
+const REQ_LABEL={req:["Обязательный по вузу","req"],rec:["Настоятельно рекомендуем","rec"],opt:["Опционально","opt"]};
+
+let bundle=load();
+let stFilter="all", catFilter="all";
+let fbApp=null, fbUser=null, fbUnsub=null, fbSaveTimer=null, fbApplying=false;
+
+function defaultProfile(n){return {name:n, items:{}, targetDate:DEFAULT_TARGET};}
+function load(){
+  try{
+    const raw=localStorage.getItem(LSKEY);
+    if(raw){const b=JSON.parse(raw); if(b&&b.profiles&&b.profiles.a&&b.profiles.b) return b;}
+  }catch(e){}
+  return {version:2, active:"a", profiles:{a:defaultProfile("Абитуриент 1"), b:defaultProfile("Абитуриент 2")}};
+}
+function save(){
+  bundle.updatedAt=Date.now();
+  try{localStorage.setItem(LSKEY,JSON.stringify(bundle));}catch(e){}
+  fbScheduleSave();
+}
+function P(){return bundle.profiles[bundle.active];}
+function itemOf(id){return P().items[id]||{st:"none",note:""};}
+function stOf(id){return itemOf(id).st;}
+function noteOf(id){return itemOf(id).note;}
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
+
+/* ---------- рендер чек-листа ---------- */
+function catName(id){const c=CATS.find(c=>c.id===id);return c?c.name:id;}
+function cardHTML(d){
+  const it=itemOf(d.id);
+  const cls=it.st==="done"?"done":(it.st==="doing"?"doing":"none");
+  const req=REQ_LABEL[d.req]||REQ_LABEL.opt;
+  const badges=(d.badges||"").split("·").map(s=>"<span class=\"tag\">"+s.trim()+"</span>").join("");
+  const steps=(d.steps||[]).map(s=>"<li>"+s+"</li>").join("");
+  const tips=(d.tips&&d.tips.length)?("<span class=\"lbl\">Советы и подводные камни</span><ul>"+d.tips.map(s=>"<li>"+s+"</li>").join("")+"</ul>"):"";
+  const links=(d.links&&d.links.length)?("<span class=\"lbl\">Ссылки</span>"+d.links.map(l=>"<div class=\"linkrow\">→ <a href=\""+l.u+"\" target=\"_blank\" rel=\"noopener\">"+l.t+"</a></div>").join("")):"";
+  const checkmark=it.st==="done"?"✓":"✓";
+  return "<div class=\"card "+cls+"\" data-id=\""+d.id+"\">"
+   +"<div class=\"cardhead\">"
+   +"<button class=\"check\" title=\"Отметить как собранный\">"+checkmark+"</button>"
+   +"<div class=\"ct\"><h3>"+d.title+"</h3><div class=\"sub\">"+d.sub+"</div>"
+   +"<div class=\"tagline\"><span class=\"tag cat\">"+catName(d.cat)+"</span><span class=\"tag "+req[1]+"\">"+req[0]+"</span>"+badges+"</div></div>"
+   +"<button class=\"statusbtn\">"+(it.st==="doing"?"В работе":"Взять в работу")+"</button>"
+   +"</div>"
+   +"<details class=\"steps\"><summary>Как и где получить в России — инструкция</summary><div class=\"stepsbody\">"
+   +"<span class=\"lbl\">Пошагово</span><ol>"+steps+"</ol>"+tips+links
+   +"<span class=\"lbl\">Мои заметки</span><textarea class=\"notebox\" placeholder=\"Например: сдал анализы 12.12, жду заключение; попросил перевод в бюро «Лингва»…\">"+escapeHTML(it.note||"")+"</textarea>"
+   +"</div></details></div>";
+}
+function escapeHTML(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function renderCards(){
+  const cont=document.getElementById("cards");
+  const list=DOCS.filter(d=>(catFilter==="all"||d.cat===catFilter)&&(stFilter==="all"||(stFilter==="done"?itemOf(d.id).st==="done":itemOf(d.id).st!=="done")));
+  cont.innerHTML=list.map(cardHTML).join("")||( "<div class=\"plain\">В этом фильтре пока пусто.</div>");
+  document.querySelectorAll("#cards details").forEach(d=>{if(!d.hasAttribute("open")){}});
+}
+function renderProgress(){
+  const total=DOCS.length;
+  const done=DOCS.filter(d=>itemOf(d.id).st==="done").length;
+  const doing=DOCS.filter(d=>itemOf(d.id).st==="doing").length;
+  const pct=Math.round(done/total*100);
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("ptext").textContent=done+" из "+total+" документов готово ("+pct+"%)"+(doing?", "+doing+" в работе":"");
+  const t=P().targetDate;
+  const target=new Date(t+"T23:59:59");
+  const diff=Math.ceil((target-new Date())/86400000);
+  const cd=document.getElementById("countdown"), hint=document.getElementById("countdownHint");
+  if(diff>0){cd.textContent=diff+" "+plural(diff,["день","дня","дней"]);hint.textContent="цель: собрать всё до "+fmtDate(t);}
+  else if(diff===0){cd.textContent="День X";hint.textContent="цель: "+fmtDate(t)+" — сегодня";}
+  else{cd.textContent=Math.abs(diff)+" "+plural(Math.abs(diff),["день","дня","дней"])+" с даты цели";hint.textContent="цель была: "+fmtDate(t)+" — проверьте, что всё собрано";}
+}
+function fmtDate(s){const d=new Date(s+"T12:00:00");return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});}
+function plural(n,forms){const m10=n%10,m100=n%100;if(m10===1&&m100!==11)return forms[0];if(m10>=2&&m10<=4&&(m100<10||m100>=20))return forms[1];return forms[2];}
+function renderCatFilters(){
+  document.getElementById("catFilters").innerHTML="<button class=\"chip "+(catFilter==="all"?"active":"")+"\" data-c=\"all\">Все категории</button>"
+   +CATS.map(c=>"<button class=\"chip "+(catFilter===c.id?"active":"")+"\" data-c=\""+c.id+"\">"+c.name+"</button>").join("");
+}
+function renderProfiles(){
+  document.querySelectorAll("#profileSwitch button").forEach(b=>{
+    const p=bundle.profiles[b.dataset.p];
+    b.textContent=(p.name||"Абитуриент");
+    b.classList.toggle("on",b.dataset.p===bundle.active);
+  });
+}
+function renderAll(){renderProfiles();renderCatFilters();renderCards();renderProgress();}
+
+/* ---------- вкладки ---------- */
+function initTabs(){
+  document.querySelectorAll("#tabs .tab").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#tabs .tab").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll("section.page").forEach(s=>s.classList.remove("active"));
+    document.getElementById("page-"+b.dataset.page).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }));
+}
+
+/* ---------- события чек-листа ---------- */
+function initChecklist(){
+  document.getElementById("statusFilters").addEventListener("click",e=>{
+    const b=e.target.closest(".chip");if(!b)return;
+    document.querySelectorAll("#statusFilters .chip").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");stFilter=b.dataset.f;renderCards();
+  });
+  document.getElementById("catFilters").addEventListener("click",e=>{
+    const b=e.target.closest(".chip");if(!b)return;
+    catFilter=b.dataset.c;renderCatFilters();renderCards();
+  });
+  const cards=document.getElementById("cards");
+  cards.addEventListener("click",e=>{
+    const card=e.target.closest(".card");if(!card)return;
+    const id=card.dataset.id;
+    if(e.target.closest(".check")){
+      const it=P().items[id]||(P().items[id]={st:"none",note:noteOf(id)});
+      it.st=it.st==="done"?"none":"done";
+      save();renderCards();renderProgress();
+      if(it.st==="done")toast("Готово! Не забудьте: этот же документ нужен и другу — комплект у каждого свой.");
+    } else if(e.target.closest(".statusbtn")){
+      const it=P().items[id]||(P().items[id]={st:"none",note:noteOf(id)});
+      it.st=it.st==="doing"?"none":"doing";
+      save();renderCards();renderProgress();
+    }
+  });
+  cards.addEventListener("input",e=>{
+    if(e.target.classList.contains("notebox")){
+      const card=e.target.closest(".card");const id=card.dataset.id;
+      const it=P().items[id]||(P().items[id]={st:stOf(id),note:""});
+      it.note=e.target.value;save();
+    }
+  });
+}
+
+/* ---------- профили ---------- */
+function initProfiles(){
+  document.getElementById("profileSwitch").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-p]");if(!b)return;
+    bundle.active=b.dataset.p;save();renderAll();
+    toast("Теперь отмечаете документы для: "+P().name);
+  });
+}
+
+/* ---------- настройки ---------- */
+function openModal(){document.getElementById("modal").classList.add("open");
+  document.getElementById("targetDate").value=P().targetDate;
+  document.getElementById("nameA").value=bundle.profiles.a.name;
+  document.getElementById("nameB").value=bundle.profiles.b.name;
+  try{
+    const raw=localStorage.getItem(FBKEY);
+    document.getElementById("fbConfig").value=raw?JSON.stringify(JSON.parse(raw),null,2):"";
+  }catch(e){document.getElementById("fbConfig").value="";}
+  updateFbButtons();
+}
+function initSettings(){
+  document.getElementById("btnSettings").addEventListener("click",openModal);
+  document.getElementById("btnSync").addEventListener("click",()=>{openModal();document.getElementById("fbConfig").scrollIntoView({behavior:"smooth",block:"center"});});
+  document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.classList.remove("open");});
+  document.getElementById("saveSettings").addEventListener("click",()=>{
+    const td=document.getElementById("targetDate").value;
+    if(td)P().targetDate=td;
+    bundle.profiles.a.name=document.getElementById("nameA").value.trim()||"Абитуриент 1";
+    bundle.profiles.b.name=document.getElementById("nameB").value.trim()||"Абитуриент 2";
+    save();renderAll();document.getElementById("modal").classList.remove("open");toast("Настройки сохранены");
+  });
+  document.getElementById("resetData").addEventListener("click",()=>{
+    if(confirm("Сбросить отметки и заметки абитуриента «"+P().name+"»?")){P().items={};save();renderAll();toast("Прогресс сброшен");}
+  });
+}
+
+/* ---------- экспорт / импорт ---------- */
+function initFileOps(){
+  document.getElementById("btnExport").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(bundle,null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="sdust-checklist-backup-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a);a.click();a.remove();
+    toast("Файл резервной копии скачан. Перенесите его на другое устройство и нажмите «Импорт файла».");
+  });
+  document.getElementById("btnImport").addEventListener("click",()=>{
+    const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
+    inp.onchange=()=>{
+      const f=inp.files[0];if(!f)return;
+      const r=new FileReader();
+      r.onload=()=>{
+        try{
+          const data=JSON.parse(r.result);
+          if(!data||!data.profiles||!data.profiles.a||!data.profiles.b)throw new Error("bad");
+          if(confirm("Заменить текущие данные данными из файла?")){bundle=data;save();renderAll();toast("Данные загружены из файла");}
+        }catch(e){toast("Файл не похож на резервную копию этого чек-листа");}
+      };
+      r.readAsText(f);
+    };
+    inp.click();
+  });
+}
+
+/* ---------- Firebase: вход через Google + Firestore-синхронизация ---------- */
+const FB_SCRIPTS=[
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js",
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"
+];
+function fbStatus(m){document.getElementById("fbStatus").textContent=m;}
+function loadScriptOnce(src){return new Promise((res,rej)=>{
+  const s=document.createElement("script");s.src=src;s.async=true;
+  s.onload=res;s.onerror=()=>rej(new Error("не загрузился "+src.split("/").pop()));
+  document.head.appendChild(s);
+});}
+async function loadFirebase(){
+  if(window.firebase&&firebase.firestore)return;
+  for(const u of FB_SCRIPTS)await loadScriptOnce(u);
+}
+function parseFbConfig(text){
+  const t=(text||"").trim();
+  if(!t)throw new Error("поле пустое — вставьте firebaseConfig из настроек вашего проекта");
+  const m=t.match(/\{[\s\S]*\}/);
+  if(!m)throw new Error("не нашёл объект {…} — скопируйте firebaseConfig целиком");
+  const json=m[0]
+    .replace(/([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:/g,"$1\"$2\":")  // ключи без кавычек → в кавычки
+    .replace(/'/g,"\"")                                             // одинарные кавычки → двойные
+    .replace(/,(\s*[}\]])/g,"$1");                                  // висячие запятые
+  const obj=JSON.parse(json);
+  if(!obj.apiKey||!obj.projectId)throw new Error("в конфиге нет apiKey или projectId");
+  return obj;
+}
+async function fbConnect(){
+  try{
+    const cfg=parseFbConfig(document.getElementById("fbConfig").value);
+    localStorage.setItem(FBKEY,JSON.stringify(cfg));
+    await loadFirebase();
+    if(!fbApp){
+      fbApp=firebase.initializeApp(cfg);
+      firebase.auth().onAuthStateChanged(onAuthChange);
+    }
+    fbStatus("Firebase подключён (проект "+cfg.projectId+"). Нажмите «Войти через Google»: данные этого устройства выгрузятся в ваш аккаунт, а на других устройствах после того же входа подтянутся сами.");
+    updateFbButtons();
+  }catch(e){fbStatus("Ошибка: "+e.message);}
+}
+async function fbAutoInit(){
+  const raw=localStorage.getItem(FBKEY);
+  if(!raw)return;
+  try{
+    const cfg=JSON.parse(raw);
+    await loadFirebase();
+    if(!fbApp){
+      fbApp=firebase.initializeApp(cfg);
+      firebase.auth().onAuthStateChanged(onAuthChange);
+    }
+    updateFbButtons();
+  }catch(e){fbStatus("Firebase не подключился: "+e.message);}
+}
+function onAuthChange(u){
+  fbUser=u;updateFbButtons();
+  if(u){
+    document.getElementById("fbEmail").textContent=u.email||u.uid;
+    fbStatus("Вошли как "+(u.displayName||u.email||u.uid)+" — включена автосинхронизация.");
+    subscribeDoc();
+  }else{
+    fbStatus(fbApp?"Вход не выполнен.":"");
+    if(fbUnsub){fbUnsub();fbUnsub=null;}
+  }
+}
+function fbSignIn(){
+  if(!fbApp){fbStatus("Сначала подключите Firebase.");return;}
+  try{
+    firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
+      .catch(e=>fbStatus("Ошибка входа: "+((e&&e.message)||e)));
+  }catch(e){fbStatus("Ошибка входа: "+((e&&e.message)||e)+" — вход работает на http(s)-адресах (не file://)");}
+}
+function fbSignOut(){
+  if(!fbApp)return;
+  firebase.auth().signOut().then(()=>fbStatus("Вы вышли из аккаунта. Локальные данные остались в этом браузере."));
+}
+function subscribeDoc(){
+  if(!fbUser||!fbApp||!firebase.firestore)return;
+  if(fbUnsub)fbUnsub();
+  fbUnsub=firebase.firestore().collection("checklists").doc(fbUser.uid).onSnapshot(snap=>{
+    if(fbApplying)return;
+    if(!snap.exists){fbSaveNow();return;}
+    const remote=snap.data()&&snap.data().bundle;
+    if(!remote)return;
+    const rTs=remote.updatedAt||0,lTs=bundle.updatedAt||0;
+    if(rTs>lTs+2000&&confirm("В аккаунте найдена более свежая версия чек-листа ("+new Date(rTs).toLocaleString("ru-RU")+"). Загрузить её вместо локальной?")){
+      fbApplying=true;bundle=remote;save();renderAll();fbApplying=false;
+      toast("Данные получены из Firebase");
+    }
+  },err=>fbStatus("Firestore: "+err.message));
+}
+function fbScheduleSave(){
+  if(!fbUser||fbApplying)return;
+  clearTimeout(fbSaveTimer);
+  fbSaveTimer=setTimeout(fbSaveNow,1200);
+}
+async function fbSaveNow(){
+  if(!fbUser||!fbApp||!firebase.firestore)return;
+  try{
+    bundle.updatedAt=Date.now();
+    fbApplying=true;
+    await firebase.firestore().collection("checklists").doc(fbUser.uid).set({bundle:JSON.parse(JSON.stringify(bundle)),updatedAt:bundle.updatedAt});
+    fbApplying=false;
+    fbStatus("Синхронизировано в "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})+" ✓");
+  }catch(e){fbApplying=false;fbStatus("Ошибка записи в Firestore: "+e.message);}
+}
+async function fbPull(){
+  if(!fbUser)return;
+  try{
+    const snap=await firebase.firestore().collection("checklists").doc(fbUser.uid).get();
+    if(!snap.exists){fbStatus("В Firestore пока пусто — сначала нажмите «Выгрузить сейчас».");return;}
+    const remote=snap.data()&&snap.data().bundle;
+    if(!remote)throw new Error("в документе нет bundle");
+    if(confirm("Заменить локальные данные копией из Firebase ("+new Date(remote.updatedAt||0).toLocaleString("ru-RU")+")?")){
+      fbApplying=true;bundle=remote;save();renderAll();fbApplying=false;
+      fbStatus("Данные загружены из Firebase ✓");
+    }
+  }catch(e){fbStatus("Ошибка чтения: "+e.message);}
+}
+function updateFbButtons(){
+  const on=!!fbUser, connected=!!fbApp;
+  document.getElementById("fbPushBtn").disabled=!on;
+  document.getElementById("fbPullBtn").disabled=!on;
+  const sb=document.getElementById("fbSigninBtn");
+  sb.disabled=!connected;
+  sb.style.display=on?"none":"";
+  document.getElementById("fbSignoutBtn").style.display=on?"":"none";
+  document.getElementById("fbUserRow").style.display=on?"":"none";
+}
+function initFirebase(){
+  document.getElementById("fbConnect").addEventListener("click",fbConnect);
+  document.getElementById("fbSigninBtn").addEventListener("click",fbSignIn);
+  document.getElementById("fbSignoutBtn").addEventListener("click",fbSignOut);
+  document.getElementById("fbPushBtn").addEventListener("click",fbSaveNow);
+  document.getElementById("fbPullBtn").addEventListener("click",fbPull);
+}
+
+/* ---------- шаблон письма, печать, футер ---------- */
+function initMisc(){
+  document.getElementById("copyTpl").addEventListener("click",()=>{
+    const t=document.getElementById("emailTpl").innerText;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast("Шаблон скопирован — вставьте в письмо"),()=>fallbackCopy(t));}
+    else fallbackCopy(t);
+  });
+  function fallbackCopy(t){
+    const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast("Шаблон скопирован");}catch(e){toast("Скопируйте текст вручную");}
+    ta.remove();
+  }
+  window.addEventListener("beforeprint",()=>{
+    document.querySelectorAll("details.steps").forEach(d=>d.setAttribute("open","open"));
+    document.querySelectorAll("details").forEach(d=>d.setAttribute("open","open"));
+  });
+  document.getElementById("footer").innerHTML="<p><b>SDUST 2027 · чек-лист документов.</b> Англоязычный бакалавриат Mechatronic Engineering (аналог российского АТПП), Международный колледж Shandong University of Science and Technology, Циндао. Составлено 3 декабря 2026 по официальным страницам SDUST (FAQ Международного колледжа, каталог программ, факспикет октября 2024), российским Госуслугам и профильным гидам — полный список источников во вкладке «Контакты и ссылки». Даты набора 2027 перед подачей подтвердите письмом на admission@sdust.edu.cn.</p><p>Это статическая страница: она работает офлайн и открывается на любом устройстве. Чтобы она «жила» по постоянному адресу, выложите файл на GitHub Pages или Netlify Drop (перетащить файл → получить ссылку) — после этого станут доступны вход через Google и синхронизация через Firebase.</p>";
+}
+
+/* ---------- запуск ---------- */
+document.addEventListener("DOMContentLoaded",function(){
+  document.getElementById("page-plan").innerHTML=PLAN_HTML;
+  document.getElementById("page-letters").innerHTML=LETTERS_HTML;
+  document.getElementById("page-scholar").innerHTML=SCHOLAR_HTML;
+  document.getElementById("page-contacts").innerHTML=CONTACTS_HTML;
+  initTabs();initChecklist();initProfiles();initSettings();initFileOps();initFirebase();initMisc();
+  renderAll();
+  fbAutoInit();
+});
+</script>
+</body>
+</html>
