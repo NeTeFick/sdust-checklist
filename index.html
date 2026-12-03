@@ -28,6 +28,7 @@ header.top{background:linear-gradient(160deg,#0f766e 0%,#134e4a 70%);color:#fff;
 .badge b{color:#fdba74}
 .toprow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
 .countbox{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:10px 16px;min-width:210px;flex:1}
+.countbox.main{flex:2.2}
 .countbox .lbl{font-size:.72rem;color:#99f6e4;text-transform:uppercase;letter-spacing:.06em}
 .countbox .val{font-size:clamp(1.2rem,4vw,1.7rem);font-weight:800}
 .countbox .hint{font-size:.72rem;color:#ccfbf1}
@@ -109,9 +110,6 @@ details.steps[open]>summary::before{transform:rotate(180deg)}
 .mrow .btn2.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
 .mclose{float:right;background:none;border:none;font-size:1.5rem;color:var(--muted);line-height:1}
 .mnote{font-size:.8rem;color:var(--muted);margin-top:6px}
-.googlesteps{font-size:.82rem;background:#f1f5f9;border-radius:10px;padding:10px 14px;margin-top:8px}
-.googlesteps li{margin:.3em 0}
-#fbConfig{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:.85rem;font-family:ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 /* ---------- toast ---------- */
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#fff;padding:10px 18px;border-radius:12px;font-size:.85rem;opacity:0;transition:all .3s;z-index:99;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -129,27 +127,37 @@ footer a{color:var(--teal)}
   body{font-size:12px}
 }
 @media (max-width:640px){
-  body{font-size:15px}
-  header.top{padding-top:14px}
-  .top h1{margin-bottom:4px}
-  .top .sub{margin-bottom:10px}
-  .badge{font-size:.7rem;padding:2px 9px;margin:0 4px 6px 0}
-  .toprow{gap:8px;margin-bottom:12px}
-  .countbox{min-width:0;flex:1 1 100%;padding:9px 13px}
-  .toolbar{gap:6px;padding:12px 0 14px}
-  .toolbar .btn{flex:1 1 calc(50% - 3px);min-width:0;text-align:center;padding:11px 6px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .duo{display:flex;flex:1 1 100%;margin-right:0}
-  .duo button{flex:1;padding:10px 6px;text-align:center}
-  .notice{font-size:.8rem;padding:10px 12px;margin:12px 0}
-  nav.tabs{padding:10px 0 6px}
-  .tab{padding:8px 13px}
-  .cardhead{flex-wrap:wrap;gap:10px;padding:12px}
-  .check{width:30px;height:30px;font-size:1.1rem;margin-top:0}
-  .statusbtn{order:3;margin-left:40px;padding:8px 14px}
-  .ct h3{font-size:.98rem}
-  .stepsbody{font-size:.87rem;padding:2px 12px 14px}
-  details.steps>summary{padding:11px 12px}
-  .plain{padding:14px;font-size:.9rem}
+  body{font-size:15.5px;line-height:1.6}
+  header.top{padding-top:16px}
+  .top h1{font-size:1.4rem;margin-bottom:4px}
+  .top .sub{font-size:.88rem;margin-bottom:10px}
+  .badge{font-size:.72rem;padding:2px 9px;margin:0 4px 6px 0}
+  .toprow{gap:8px;margin-bottom:10px}
+  /* оба счётчика — на всю ширину, текст не зажимается */
+  .countbox,.countbox.main{flex:1 1 100%;min-width:0;padding:10px 13px}
+  .countbox .val{font-size:1.45rem}
+  /* тулбар — сетка 2×2, у кнопок полноценные тач-зоны */
+  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px 0 16px}
+  .toolbar .btn{padding:12px 8px;font-size:.85rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .duo{display:flex;grid-column:1/-1;margin-right:0}
+  .duo button{flex:1;padding:11px 6px;text-align:center}
+  .notice{font-size:.82rem;line-height:1.55;padding:11px 13px;margin:12px 0}
+  nav.tabs{padding:10px 0 8px}
+  .tab{padding:9px 14px;font-size:.88rem}
+  .filters{gap:6px;margin:12px 0 4px}
+  .chip{padding:7px 12px;font-size:.8rem}
+  .card{margin:12px 0}
+  /* заголовок карточки получает всю ширину строки, кнопка статуса — отдельной строкой */
+  .cardhead{flex-wrap:wrap;gap:10px;padding:12px 12px 10px}
+  .ct{flex:1 1 auto;min-width:0}
+  .check{width:32px;height:32px;font-size:1.15rem;margin-top:0}
+  .statusbtn{flex:1 1 100%;order:3;margin-left:0;text-align:center;padding:10px}
+  .ct h3{font-size:1rem;line-height:1.35;margin-bottom:3px}
+  .ct .sub{font-size:.84rem;line-height:1.45}
+  .tag{font-size:.7rem;padding:2px 7px}
+  details.steps>summary{padding:12px;font-size:.9rem}
+  .stepsbody{font-size:.9rem;line-height:1.6;padding:2px 12px 14px}
+  .plain{padding:15px 13px;font-size:.92rem;line-height:1.6}
   .modal{padding:10px}
   .mbox{padding:16px;max-height:calc(100dvh - 20px);overflow-y:auto}
   /* iOS не увеличивает шрифт при фокусе, если он 16px и больше */
@@ -168,7 +176,7 @@ footer a{color:var(--teal)}
     <span class="badge">Официальное название в Китае: 机械设计制造及其自动化</span>
     <span class="badge">Квота: <b>100 мест</b> на все англоязычные бакалавриаты</span>
     <div class="toprow">
-      <div class="countbox" style="flex:2">
+      <div class="countbox main">
         <div class="lbl">Цель: собрать полный пакет</div>
         <div class="val" id="countdown">—</div>
         <div class="hint" id="countdownHint">дата цели: —</div>
@@ -185,7 +193,6 @@ footer a{color:var(--teal)}
       <button class="btn" id="btnSettings">⚙ Настройки</button>
       <button class="btn" id="btnExport">⬇ Экспорт файла</button>
       <button class="btn" id="btnImport">⬆ Импорт файла</button>
-      <button class="btn" id="btnSync">☁ Синхронизация</button>
       <button class="btn primary" onclick="window.print()">🖨 Печать / PDF</button>
       <div class="duo" id="profileSwitch">
         <button data-p="a" class="on">Абитуриент 1</button>
@@ -197,7 +204,7 @@ footer a{color:var(--teal)}
 
 <div class="wrap">
   <div class="notice">
-    <b>Как пользоваться.</b> Отмечайте документы галочками — прогресс сохраняется автоматически в этом браузере (localStorage) и отдельно для каждого абитуриента (переключатель сверху). Для переноса на другое устройство — кнопки <b>Экспорт/Импорт файла</b> или <b>Синхронизация</b> через Firebase со входом в ваш Google-аккаунт (разовая бесплатная настройка — инструкция в «Настройках»). Страница полностью офлайн: её можно открыть с телефона, планшета и компьютера, положить на GitHub Pages / Netlify или просто передать файлом.
+    <b>Как пользоваться.</b> Отмечайте документы галочками — прогресс сохраняется в этом браузере и отдельно для каждого абитуриента (переключатель сверху). Для переноса на другое устройство — кнопки <b>Экспорт файла</b> и <b>Импорт файла</b>: JSON-копия всех отметок и заметок. Страница полностью офлайн: её можно открыть с телефона, планшета и компьютера, положить на GitHub Pages / Netlify или просто передать файлом.
   </div>
 
   <nav class="tabs" id="tabs">
@@ -222,7 +229,7 @@ footer a{color:var(--teal)}
         <li><b>~1 неделя</b> — Международный колледж рассматривает заявку (рассматривают по мере поступления, а не в конце срока).</li>
         <li><b>до 3 недель</b> — выпускают <b>Admission Notice</b> (письмо о зачислении) и форму <b>JW202</b> — их вышлют вам; они нужны для визы.</li>
         <li><b>Курьером</b> — при необходимости оригиналы документов отправляются в университет (уточните у комиссии).</li>
-        <li><b>Виза X1</b> — оформить в Консульстве КНР (Москва, Санкт-Петербург, Екатеринбург, Иркутск, Владивосток): Admission Notice + JW202 + загранпаспорт + фото + анкета. Виза делается примерно за неделю, планируйте за 1–2 месяца до вылета.</li>
+        <li><b>Виза X1</b> — оформить в Консульстве КНР (Москва, Санкт-Петербург, Екатеринбург, Иркуттск, Владивосток): Admission Notice + JW202 + загранпаспорт + фото + анкета. Виза делается примерно за неделю, планируйте за 1–2 месяца до вылета.</li>
         <li><b>По приезде</b> — в течение первых 15 дней в Китае пройти медосмотр заново в местном центре охраны здоровья (вузы записывают группой), оформить вид на жительство, оплатить общежитие и страховку (~800 юаней/год).</li>
         <li><b>Регистрация</b> — начало сентября. При регистрации предъявляются <b>оригиналы всех документов</b>, включая аттестат.</li>
       </ol>
@@ -240,7 +247,7 @@ footer a{color:var(--teal)}
 <div class="modal" id="modal">
   <div class="mbox">
     <button class="mclose" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
-    <h3>⚙ Настройки и синхронизация</h3>
+    <h3>⚙ Настройки</h3>
     <label>Дата цели «собрать все документы»</label>
     <input type="date" id="targetDate">
     <label>Имя абитуриента 1</label>
@@ -251,39 +258,8 @@ footer a{color:var(--teal)}
       <button class="btn2 ok" id="saveSettings">Сохранить</button>
       <button class="btn2 danger" id="resetData">Сбросить прогресс этого абитуриента</button>
     </div>
-    <h3 style="margin-top:26px">☁ Синхронизация через Firebase (Google-аккаунт)</h3>
-    <p class="mnote">Прогресс хранится в вашем собственном проекте Firebase (Firestore), вход — через Google-аккаунт. Отметки и заметки автоматически синхронизируются между всеми устройствами, где вы вошли, в реальном времени. Настройка одноразовая и бесплатная (план Spark).</p>
-    <label>Конфигурация проекта (firebaseConfig)</label>
-    <textarea id="fbConfig" rows="5" placeholder='{"apiKey":"AIza…","authDomain":"имя.firebaseapp.com","projectId":"имя","appId":"1:…:web:…"}'></textarea>
-    <div class="mrow">
-      <button class="btn2 ok" id="fbConnect">Подключить Firebase</button>
-      <button class="btn2 ok" id="fbSigninBtn" disabled>Войти через Google</button>
-      <button class="btn2" id="fbSignoutBtn" style="display:none">Выйти из аккаунта</button>
-      <button class="btn2" id="fbPushBtn" disabled>⬆ Выгрузить сейчас</button>
-      <button class="btn2" id="fbPullBtn" disabled>⬇ Загрузить сейчас</button>
-    </div>
-    <div class="mnote" id="fbUserRow" style="display:none">Аккаунт: <b id="fbEmail"></b> — изменения сохраняются в Firebase автоматически.</div>
-    <div class="mnote" id="fbStatus"></div>
-    <div class="googlesteps">
-    <b>Разовая настройка (~7 минут):</b>
-    <ol>
-      <li>Откройте <span class="kbd">console.firebase.google.com</span> → «Создать проект» (бесплатного плана Spark достаточно).</li>
-      <li>Build → Authentication → Get started → Sign-in method → провайдер <b>Google</b> → Включить → Сохранить.</li>
-      <li>Build → Firestore Database → «Создать базу данных» → ближайший регион (например, europe-west) → режим production.</li>
-      <li>⚙ Project settings → Your apps → добавить Web-приложение (иконка &lt;/&gt;) → скопировать объект <b>firebaseConfig</b> (apiKey, authDomain, projectId, appId) → вставить в поле выше → «Подключить Firebase».</li>
-      <li>Authentication → Settings → Authorized domains — добавьте домен, где лежит эта страница (localhost и *.web.app разрешены по умолчанию).</li>
-      <li>Firestore → Rules → вставьте правила ниже → Publish (только вошедшие и только доступ к своей записи).</li>
-    </ol>
-    <pre style="white-space:pre-wrap;font-size:.75rem;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:8px 10px;margin:6px 0">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /checklists/{uid} {
-      allow read, write: if request.auth != null
-                         &amp;&amp; request.auth.uid == uid;
-    }
-  }
-}</pre>
-    Вход через Google работает на http(s)-адресе (Firebase Hosting, GitHub Pages, Netlify, localhost) — из файла <span class="kbd">file://</span> всплывающее окно Google не откроется: для этого случая используйте Экспорт/Импорт файла.</div>
+    <h3 style="margin-top:26px">☁ Резервная копия</h3>
+    <p class="mnote">Кнопки <b>Экспорт файла</b> и <b>Импорт файла</b> в шапке страницы делают JSON-копию всех отметок и заметок обоих абитуриентов. Перенесите файл на другое устройство и восстановите импортом. Других копий нет — делайте экспорт почаще.</p>
     <div class="mrow" style="margin-top:16px">
       <input type="file" id="importFile" accept=".json" style="display:none">
     </div>
@@ -320,7 +296,7 @@ const DOCS=[
   "<b>Квота — 100 мест на все англоязычные бакалавриаты мира.</b> Заявки рассматривают по мере поступления: поданный в декабре–январе–феврале пакет имеет заметно больше шансов, чем поданный в июле.",
   "Рассмотрение занимает около недели; Admission Notice + JW202 выпускают до трёх недель.",
   "Оригиналы всех документов обязательно предъявляются при регистрации в сентябре — ничего не выбрасывайте.",
-  "Любые вопросы (дедлайны текущего цикла, документы-заменители, альтернативы IELTS) — писать на admission@sdust.edu.cn (шаблон письма — во вкладке «Контакты»)."
+  "Любые вопросы (дедлайны текущего цикла, документы-заменители, альтернативы TOEFL) — писать на admission@sdust.edu.cn (шаблон письма — во вкладке «Контакты»)."
  ],
  links:[
   {t:"Система онлайн-подачи SDUST",u:"https://sdust.at0086.cn/student"},
@@ -395,7 +371,7 @@ const DOCS=[
   "Если срок короткий — оформите новый загранпаспорт немедленно: Госуслуги → МВД «Оформление загранпаспорта» (госпошлина 6 000 ₽ за 10-летний, 2 000 ₽ за 5-летний; при оплате на Госуслугах действует скидка 30%). Срок изготовления — до 30 дней по месту регистрации (до 3 месяцев по месту пребывания).",
   "Скан для заявки: разворот с фото, цветной, 300 dpi, весь текст читается."
  ],
- tips:["Паспорт нужен ещё до подачи: по нему бронируется IELTS и открывается банковский перевод — паспорт должен быть на руках в первую неделю сбора.","Если оба абитуриента делают паспорт одновременно, записывайтесь на разные дни подачи документов."],
+ tips:["Паспорт нужен ещё до подачи: по нему регистрируется TOEFL и открывается банковский перевод — паспорт должен быть на руках в первую неделю сбора.","Если оба абитуриента делают паспорт одновременно, записывайтесь на разные дни подачи документов."],
  links:[
   {t:"Госуслуги: загранпаспорт",u:"https://www.gosuslugi.ru/10067/1"}
  ]},
@@ -510,23 +486,25 @@ const DOCS=[
 
 /* ---------- ЯЗЫК ---------- */
 {id:"ielts",cat:"lang",req:"req",
- title:"14. Сертификат английского: IELTS ≥ 6.0 или TOEFL iBT ≥ 80",
- sub:"Официальное требование для англоязычных программ (не носителям языка)",
- badges:"≈ 250–350 USD в эквиваленте · регистрация за 2–4 недели · результат 1–13 дней",
+ title:"14. Сертификат английского: TOEFL iBT ≥ 80 (сдаёте онлайн из дома)",
+ sub:"TOEFL iBT Home Edition — официальный экзамен ETS с компьютера дома; очные центры в России закрыты",
+ badges:"≈ 250–290 USD · слоты ежедневно, бронь от 1 недели · результат ~4–8 дней",
  steps:[
-  "<b>В России IELTS не проводится с марта 2022</b>, IELTS Online из России тоже недоступен (TOEFL — та же история). Ближайшие центры: <b>Казахстан (Алматы, Астана — IDP/InterPress), Армения (Ереван), Грузия (Тбилиси), Кыргызстан (Бишкек), Узбекистан (Ташкент)</b>. До Алматы и Еревана из большинства городов России — прямые рейсы, поездка на 2–3 дня.",
-  "Найдите дату на ielts.org/test-centres → зарегистрируйтесь онлайн (нужен загранпаспорт). Регистрация закрывается за ~2 недели, популярные даты разлетаются — бронируйте сразу, как выбрали город.",
-  "Выбирайте <b>IELTS on computer</b> (кроме письма на бумаге всё на компьютере) — официальный результат через 1–5 дней. Электронный результат (TRF) можно сразу загрузить в заявку.",
-  "Если поездка пока невозможна — письмом спросите комиссию: примут ли собственный тест/собеседование или отложенную загрузку сертификата (вопрос №5 в шаблоне письма). Ответ сохраняйте — официальная переписка ваш аргумент."
+  "Создайте аккаунт ETS (My TOEFL) на <b>ets.org</b>: имя латиницей строго как в загранпаспорте — расхождение с паспортом аннулирует результат.",
+  "При регистрации выбирайте <b>TOEFL iBT Home Edition</b> — с августа 2022 ETS официально разрешает сдавать его из России, из дома. Слоты есть ежедневно, бронируйте минимум за неделю до нужной даты.",
+  "Оплата ≈ 250–290 USD при регистрации; российской картой напрямую не пройти — нужна карта иностранного банка или платёжный посредник, итоговую цену смотрите до подтверждения.",
+  "За день до экзамена установите <b>ETS Test Browser</b> и прогоните системную проверку (ProctorU): камера, микрофон, скорость интернета. В день теста: тихая комната, пустой стол, паспорт рядом, телефон убран — экзамен идёт ~2 часа с одним перерывом.",
+  "Неофициальные баллы Reading/Listening видны сразу после теста; полный результат появляется в аккаунте обычно через 4–8 дней. Скачайте официальный PDF-отчёт и загрузите его в заявку SDUST; если комиссия попросит официальную отправку по коду вуза — закажите её в аккаунте (или письмом уточните, достаточно ли PDF)."
  ],
  tips:[
-  "Цель — Academic-модуль, Overall 6.0 (по разделам обычно не ниже 5.5; уточните письмом).",
-  "Если результат не успеет к подаче — укажите в заявке запланированную дату экзамена и догрузите сертификат, предварительно согласовав это письмом.",
-  "Начните готовиться уже сейчас: узкие места обычно Writing и Speaking. Есть 4–8 недель — реалистично поднять балл на 0.5–1.0."
+  "Цель — iBT 80 (уровень, сопоставимый с IELTS 6.0). Точный порог и приём PDF-отчёта подтвердите письмом — вопрос №5 в шаблоне.",
+  "Сертификат действует 2 года — планируйте дату так, чтобы результат был действителен на момент подачи и визы.",
+  "Пересдавать можно уже через 3 дня, но дешевле сдать сразу: узкие места — Speaking и Writing, тренируйтесь с таймером и записью голоса.",
+  "Запасной вариант, если онлайн-оплата не сложилась: очный TOEFL iBT в Казахстане (Алматы/Астана, ≈ 175–190 USD) — но это поездка на 2–3 дня."
  ],
  links:[
-  {t:"Поиск центров IELTS (официальный сайт)",u:"https://ielts.org/test-centres"},
-  {t:"Где сдать IELTS/TOEFL россиянам в 2026 (обзор)",u:"https://travel.yandex.ru/journal/ielts-toefl"}
+  {t:"Регистрация и даты TOEFL iBT (официальный сайт ETS)",u:"https://www.ets.org/toefl/test-takers/ibt/schedule.html"},
+  {t:"Как сдать TOEFL из России — гид 2026",u:"https://t-j.ru/guide/to-toefl"}
  ]}
 ];
 </script>
@@ -535,15 +513,15 @@ const DOCS=[
 const PLAN_HTML=`
 <div class="plain">
 <h3>🗓 План на месяц: 3 декабря → 3 января</h3>
-<p>Порядок выстроен по срокам изготовления: самые долгие документы (справка о судимости с апостилем, загранпаспорт, запись на IELTS) — в первую неделю, быстрые бумаги — во вторую, подача — в четвёртую с буфером. Каждый пункт сверяется с чек-листом. Напоминание: комплект собирается <b>у каждого абитуриента свой</b> (документы, письма, сканы), а плата и поездка на экзамен планируются вдвоём.</p>
+<p>Порядок выстроен по срокам изготовления: самые долгие документы (справка о судимости с апостилем, загранпаспорт, регистрация на TOEFL) — в первую неделю, быстрые бумаги — во вторую, подача — в четвёртую с буфером. Каждый пункт сверяется с чек-листом. Напоминание: комплект собирается <b>у каждого абитуриента свой</b> (документы, письма, сканы), а оплата экзамена и подача планируются вдвоём.</p>
 </div>
 <div class="plain">
 <h3>Неделя 1 (3–9 декабря): запускаем долгие процессы</h3>
 <ol>
 <li><b>День 1 — заказать справку об отсутствии судимости с апостилем</b> через Госуслуги (до 35 дней — это критический путь всего плана).</li>
 <li>Проверить загранпаспорта обоих: срок действия и пустые страницы. Если надо менять — подать заявление на Госуслугах немедленно.</li>
-<li>Написать письмо в комиссию admission@sdust.edu.cn по шаблону (вкладка «Контакты»): дедлайны набора 2027, документы-заменители аттестата, альтернативы IELTS, минимальная сумма финансовой справки.</li>
-<li>Выбрать город и дату IELTS (Алматы / Астана / Ереван), забронировать экзамен и билеты; регистрация по загранпаспорту.</li>
+<li>Написать письмо в комиссию admission@sdust.edu.cn по шаблону (вкладка «Контакты»): дедлайны набора 2027, документы-заменители аттестата, альтернативы TOEFL, минимальная сумма финансовой справки.</li>
+<li>Создать аккаунты ETS (ets.org) и зарегистрироваться на <b>TOEFL iBT Home Edition</b> (сдача из дома): выбрать дату и оплатить ≈ 250–290 USD (иностранная карта или посредник).</li>
 <li>Заказать в школе справку об обучении и выписку оценок за 10–11 классы (с печатью и подписью директора).</li>
 <li>Договориться с учителями (математика; физика или информатика; классный руководитель) о письмах: показать ваш PDF-гайд, согласовать сроки и печать школы.</li>
 </ol>
@@ -565,7 +543,7 @@ const PLAN_HTML=`
 <li>Зарегистрировать аккаунты на sdust.at0086.cn/student, заполнить анкеты (имя как в паспорте!), сохранить номера заявок.</li>
 <li>Уточнить реквизиты для оплаты взноса и провести юаневый SWIFT-перевод (600 RMB на каждого; комиссия 1–5%, идёт до 14 дней — не оставляйте на последнюю неделю).</li>
 <li>Решить вопрос с медкомиссией: согласовать с комиссией догрузку формы весной ИЛИ записаться на медосмотр сейчас (помните: форма действует 6 месяцев).</li>
-<li>Начать подготовку к IELTS (если экзамен в январе).</li>
+<li>Начать подготовку к TOEFL (если сдаёте в январе).</li>
 </ol>
 </div>
 <div class="plain">
@@ -574,7 +552,7 @@ const PLAN_HTML=`
 <li>Проверить все сканы: цветные, 300 dpi, читаемые; имена файлов по схеме из гайда; имена латиницей точно как в паспорте.</li>
 <li>Получить квитанции об оплате взноса и загрузить их в заявки.</li>
 <li>Загрузить полный комплект документов в систему подачи, вычитать анкеты, отправить.</li>
-<li>Сдать IELTS (если едете в начале января — результат on computer через 1–5 дней) и догрузить сертификаты.</li>
+<li>Сдать TOEFL iBT Home Edition из дома (результат в аккаунте ETS обычно через 4–8 дней) и догрузить сертификаты.</li>
 <li>Оставить буфер: задержки переводов и справок закрываются резервной неделей.</li>
 </ol>
 </div>
@@ -582,7 +560,7 @@ const PLAN_HTML=`
 <h3>После подачи (январь–сентябрь 2027)</h3>
 <ol>
 <li><b>~1 неделя</b> — рассмотрение заявки; <b>до 3 недель</b> — Admission Notice + форма JW202.</li>
-<li><b>Февраль–май</b> — при необходимости догрузить медформу и сертификат IELTS; подать на стипендии (вкладка «Стипендии»: CGS до 1 марта, SDUST Scholarship до 30 июля).</li>
+<li><b>Февраль–май</b> — при необходимости догрузить медформу и сертификат TOEFL; подать на стипендии (вкладка «Стипендии»: CGS до 1 марта, SDUST Scholarship до 30 июля).</li>
 <li><b>Лето</b> — получить оригиналы писем (курьером), оформить визу X1 в Консульстве КНР, купить билеты.</li>
 <li><b>Сентябрь</b> — регистрация с оригиналами всех документов; медосмотр в Китае в первые 15 дней; вид на жительство.</li>
 </ol>
@@ -640,7 +618,7 @@ const LETTERS_HTML=`
 <li>Подставить имена и реквизиты: ученик, учитель, школа, город, контакты, дата.</li>
 <li>Вставить реальные цифры: оценки, баллы экзаменов, ранг в выпуске, олимпиады.</li>
 <li>Проверить проект/историю: если был другой проект — заменить рассказ целиком, сохранив структуру «факт → наблюдение → вывод».</li>
-<li>Подставить реальные экзамены и сертификаты английского (IELTS/TOEFL или школьный сертификат).</li>
+<li>Подставить реальные экзамены и сертификаты английского (TOEFL iBT или школьный сертификат).</li>
 <li>Синхронизировать русский перевод: каждая правка английского текста повторяется в русской версии.</li>
 <li>Учитель читает перевод, правит по смыслу, подписывает обе версии и ставит печать.</li>
 </ol>
@@ -692,7 +670,7 @@ Dear Sir or Madam,
 
 My name is 【name】, I am a final-year high school student from Russia (born 【date】), and I plan to apply to the English-taught bachelor programme in Mechatronic Engineering at SDUST for the September 2027 intake. Two of us from the same school are applying together.
 
-Could you kindly clarify: (1) the application deadlines and the list of required documents for the 2027 intake; (2) whether applicants younger than 18 at registration are accepted and what additional documents are needed; (3) what school-issued certificate of studies may replace the final diploma at the application stage; (4) which scholarships are available for first-year international bachelor students and their deadlines; (5) whether the IELTS 6.0 score is strictly required at submission, or an alternative is possible (the university's own English test or interview, or a later upload of the certificate), since IELTS is not administered in Russia and we plan to take it in Kazakhstan.
+Could you kindly clarify: (1) the application deadlines and the list of required documents for the 2027 intake; (2) whether applicants younger than 18 at registration are accepted and what additional documents are needed; (3) what school-issued certificate of studies may replace the final diploma at the application stage; (4) which scholarships are available for first-year international bachelor students and their deadlines; (5) whether the TOEFL iBT score of 80 (Home Edition, taken online at home) is accepted and whether it is strictly required at submission, or an alternative is possible (the university's own English test or interview, or a later upload of the certificate), since test centres are closed in Russia and we plan to take the TOEFL iBT Home Edition.
 
 Thank you very much for your time. I look forward to your reply.
 
@@ -717,7 +695,7 @@ Yours sincerely,
 <li>Госуслуги — справка об отсутствии судимости: <a href="https://www.gosuslugi.ru/help/faq/criminal_certificate/100119" target="_blank" rel="noopener">gosuslugi.ru/help/faq/criminal_certificate/100119</a></li>
 <li>Госуслуги — апостиль МВД (2 500 ₽, ~5 рабочих дней): <a href="https://www.gosuslugi.ru/newsearch/apostil-mvd" target="_blank" rel="noopener">gosuslugi.ru/newsearch/apostil-mvd</a></li>
 <li>Госуслуги — загранпаспорт: <a href="https://www.gosuslugi.ru/10067/1" target="_blank" rel="noopener">gosuslugi.ru/10067/1</a></li>
-<li>Поиск центров IELTS: <a href="https://ielts.org/test-centres" target="_blank" rel="noopener">ielts.org/test-centres</a> (обзор для россиян: <a href="https://travel.yandex.ru/journal/ielts-toefl" target="_blank" rel="noopener">travel.yandex.ru/journal/ielts-toefl</a>)</li>
+<li>TOEFL iBT (ETS) — регистрация и даты: <a href="https://www.ets.org/toefl/test-takers/ibt/schedule.html" target="_blank" rel="noopener">ets.org/toefl/test-takers/ibt/schedule.html</a> · гид для россиян: <a href="https://t-j.ru/guide/to-toefl" target="_blank" rel="noopener">t-j.ru/guide/to-toefl</a></li>
 <li>Гид по медосмотру для учёбы в Китае: <a href="https://www.studyu.org/blog-medosmotr-dlya-ucheby-v-kitae" target="_blank" rel="noopener">studyu.org/blog-medosmotr-dlya-ucheby-v-kitae</a></li>
 </ul>
 <p class="mnote">Даты и суммы (дедлайн 31 июля 2027, квота 100 мест, плата 18 000 юаней/год, взнос 600 RMB / 95 USD) взяты из официального FAQ SDUST и факспикета 2024 года. Перед отправкой заявки один раз подтвердите их письмом в комиссию — так вы работаете по актуальным условиям набора 2027.</p>
@@ -730,13 +708,12 @@ Yours sincerely,
 </style>
 <script>
 /* ================= ЛОГИКА ПРИЛОЖЕНИЯ ================= */
-const LSKEY="sdust_checklist_v2", FBKEY="sdust_fbconfig_v2";
+const LSKEY="sdust_checklist_v2";
 const DEFAULT_TARGET="2027-01-03";
 const REQ_LABEL={req:["Обязательный по вузу","req"],rec:["Настоятельно рекомендуем","rec"],opt:["Опционально","opt"]};
 
 let bundle=load();
 let stFilter="all", catFilter="all";
-let fbApp=null, fbUser=null, fbUnsub=null, fbSaveTimer=null, fbApplying=false;
 
 function defaultProfile(n){return {name:n, items:{}, targetDate:DEFAULT_TARGET};}
 function load(){
@@ -746,11 +723,7 @@ function load(){
   }catch(e){}
   return {version:2, active:"a", profiles:{a:defaultProfile("Абитуриент 1"), b:defaultProfile("Абитуриент 2")}};
 }
-function save(){
-  bundle.updatedAt=Date.now();
-  try{localStorage.setItem(LSKEY,JSON.stringify(bundle));}catch(e){}
-  fbScheduleSave();
-}
+function save(){try{localStorage.setItem(LSKEY,JSON.stringify(bundle));}catch(e){}}
 function P(){return bundle.profiles[bundle.active];}
 function itemOf(id){return P().items[id]||{st:"none",note:""};}
 function stOf(id){return itemOf(id).st;}
@@ -878,15 +851,9 @@ function openModal(){document.getElementById("modal").classList.add("open");
   document.getElementById("targetDate").value=P().targetDate;
   document.getElementById("nameA").value=bundle.profiles.a.name;
   document.getElementById("nameB").value=bundle.profiles.b.name;
-  try{
-    const raw=localStorage.getItem(FBKEY);
-    document.getElementById("fbConfig").value=raw?JSON.stringify(JSON.parse(raw),null,2):"";
-  }catch(e){document.getElementById("fbConfig").value="";}
-  updateFbButtons();
 }
 function initSettings(){
   document.getElementById("btnSettings").addEventListener("click",openModal);
-  document.getElementById("btnSync").addEventListener("click",()=>{openModal();document.getElementById("fbConfig").scrollIntoView({behavior:"smooth",block:"center"});});
   document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.classList.remove("open");});
   document.getElementById("saveSettings").addEventListener("click",()=>{
     const td=document.getElementById("targetDate").value;
@@ -927,144 +894,6 @@ function initFileOps(){
   });
 }
 
-/* ---------- Firebase: вход через Google + Firestore-синхронизация ---------- */
-const FB_SCRIPTS=[
-  "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
-  "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js",
-  "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"
-];
-function fbStatus(m){document.getElementById("fbStatus").textContent=m;}
-function loadScriptOnce(src){return new Promise((res,rej)=>{
-  const s=document.createElement("script");s.src=src;s.async=true;
-  s.onload=res;s.onerror=()=>rej(new Error("не загрузился "+src.split("/").pop()));
-  document.head.appendChild(s);
-});}
-async function loadFirebase(){
-  if(window.firebase&&firebase.firestore)return;
-  for(const u of FB_SCRIPTS)await loadScriptOnce(u);
-}
-function parseFbConfig(text){
-  const t=(text||"").trim();
-  if(!t)throw new Error("поле пустое — вставьте firebaseConfig из настроек вашего проекта");
-  const m=t.match(/\{[\s\S]*\}/);
-  if(!m)throw new Error("не нашёл объект {…} — скопируйте firebaseConfig целиком");
-  const json=m[0]
-    .replace(/([{,]\s*)([A-Za-z_][A-Za-z0-9_]*)\s*:/g,"$1\"$2\":")  // ключи без кавычек → в кавычки
-    .replace(/'/g,"\"")                                             // одинарные кавычки → двойные
-    .replace(/,(\s*[}\]])/g,"$1");                                  // висячие запятые
-  const obj=JSON.parse(json);
-  if(!obj.apiKey||!obj.projectId)throw new Error("в конфиге нет apiKey или projectId");
-  return obj;
-}
-async function fbConnect(){
-  try{
-    const cfg=parseFbConfig(document.getElementById("fbConfig").value);
-    localStorage.setItem(FBKEY,JSON.stringify(cfg));
-    await loadFirebase();
-    if(!fbApp){
-      fbApp=firebase.initializeApp(cfg);
-      firebase.auth().onAuthStateChanged(onAuthChange);
-    }
-    fbStatus("Firebase подключён (проект "+cfg.projectId+"). Нажмите «Войти через Google»: данные этого устройства выгрузятся в ваш аккаунт, а на других устройствах после того же входа подтянутся сами.");
-    updateFbButtons();
-  }catch(e){fbStatus("Ошибка: "+e.message);}
-}
-async function fbAutoInit(){
-  const raw=localStorage.getItem(FBKEY);
-  if(!raw)return;
-  try{
-    const cfg=JSON.parse(raw);
-    await loadFirebase();
-    if(!fbApp){
-      fbApp=firebase.initializeApp(cfg);
-      firebase.auth().onAuthStateChanged(onAuthChange);
-    }
-    updateFbButtons();
-  }catch(e){fbStatus("Firebase не подключился: "+e.message);}
-}
-function onAuthChange(u){
-  fbUser=u;updateFbButtons();
-  if(u){
-    document.getElementById("fbEmail").textContent=u.email||u.uid;
-    fbStatus("Вошли как "+(u.displayName||u.email||u.uid)+" — включена автосинхронизация.");
-    subscribeDoc();
-  }else{
-    fbStatus(fbApp?"Вход не выполнен.":"");
-    if(fbUnsub){fbUnsub();fbUnsub=null;}
-  }
-}
-function fbSignIn(){
-  if(!fbApp){fbStatus("Сначала подключите Firebase.");return;}
-  try{
-    firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
-      .catch(e=>fbStatus("Ошибка входа: "+((e&&e.message)||e)));
-  }catch(e){fbStatus("Ошибка входа: "+((e&&e.message)||e)+" — вход работает на http(s)-адресах (не file://)");}
-}
-function fbSignOut(){
-  if(!fbApp)return;
-  firebase.auth().signOut().then(()=>fbStatus("Вы вышли из аккаунта. Локальные данные остались в этом браузере."));
-}
-function subscribeDoc(){
-  if(!fbUser||!fbApp||!firebase.firestore)return;
-  if(fbUnsub)fbUnsub();
-  fbUnsub=firebase.firestore().collection("checklists").doc(fbUser.uid).onSnapshot(snap=>{
-    if(fbApplying)return;
-    if(!snap.exists){fbSaveNow();return;}
-    const remote=snap.data()&&snap.data().bundle;
-    if(!remote)return;
-    const rTs=remote.updatedAt||0,lTs=bundle.updatedAt||0;
-    if(rTs>lTs+2000&&confirm("В аккаунте найдена более свежая версия чек-листа ("+new Date(rTs).toLocaleString("ru-RU")+"). Загрузить её вместо локальной?")){
-      fbApplying=true;bundle=remote;save();renderAll();fbApplying=false;
-      toast("Данные получены из Firebase");
-    }
-  },err=>fbStatus("Firestore: "+err.message));
-}
-function fbScheduleSave(){
-  if(!fbUser||fbApplying)return;
-  clearTimeout(fbSaveTimer);
-  fbSaveTimer=setTimeout(fbSaveNow,1200);
-}
-async function fbSaveNow(){
-  if(!fbUser||!fbApp||!firebase.firestore)return;
-  try{
-    bundle.updatedAt=Date.now();
-    fbApplying=true;
-    await firebase.firestore().collection("checklists").doc(fbUser.uid).set({bundle:JSON.parse(JSON.stringify(bundle)),updatedAt:bundle.updatedAt});
-    fbApplying=false;
-    fbStatus("Синхронизировано в "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})+" ✓");
-  }catch(e){fbApplying=false;fbStatus("Ошибка записи в Firestore: "+e.message);}
-}
-async function fbPull(){
-  if(!fbUser)return;
-  try{
-    const snap=await firebase.firestore().collection("checklists").doc(fbUser.uid).get();
-    if(!snap.exists){fbStatus("В Firestore пока пусто — сначала нажмите «Выгрузить сейчас».");return;}
-    const remote=snap.data()&&snap.data().bundle;
-    if(!remote)throw new Error("в документе нет bundle");
-    if(confirm("Заменить локальные данные копией из Firebase ("+new Date(remote.updatedAt||0).toLocaleString("ru-RU")+")?")){
-      fbApplying=true;bundle=remote;save();renderAll();fbApplying=false;
-      fbStatus("Данные загружены из Firebase ✓");
-    }
-  }catch(e){fbStatus("Ошибка чтения: "+e.message);}
-}
-function updateFbButtons(){
-  const on=!!fbUser, connected=!!fbApp;
-  document.getElementById("fbPushBtn").disabled=!on;
-  document.getElementById("fbPullBtn").disabled=!on;
-  const sb=document.getElementById("fbSigninBtn");
-  sb.disabled=!connected;
-  sb.style.display=on?"none":"";
-  document.getElementById("fbSignoutBtn").style.display=on?"":"none";
-  document.getElementById("fbUserRow").style.display=on?"":"none";
-}
-function initFirebase(){
-  document.getElementById("fbConnect").addEventListener("click",fbConnect);
-  document.getElementById("fbSigninBtn").addEventListener("click",fbSignIn);
-  document.getElementById("fbSignoutBtn").addEventListener("click",fbSignOut);
-  document.getElementById("fbPushBtn").addEventListener("click",fbSaveNow);
-  document.getElementById("fbPullBtn").addEventListener("click",fbPull);
-}
-
 /* ---------- шаблон письма, печать, футер ---------- */
 function initMisc(){
   document.getElementById("copyTpl").addEventListener("click",()=>{
@@ -1081,7 +910,7 @@ function initMisc(){
     document.querySelectorAll("details.steps").forEach(d=>d.setAttribute("open","open"));
     document.querySelectorAll("details").forEach(d=>d.setAttribute("open","open"));
   });
-  document.getElementById("footer").innerHTML="<p><b>SDUST 2027 · чек-лист документов.</b> Англоязычный бакалавриат Mechatronic Engineering (аналог российского АТПП), Международный колледж Shandong University of Science and Technology, Циндао. Составлено 3 декабря 2026 по официальным страницам SDUST (FAQ Международного колледжа, каталог программ, факспикет октября 2024), российским Госуслугам и профильным гидам — полный список источников во вкладке «Контакты и ссылки». Даты набора 2027 перед подачей подтвердите письмом на admission@sdust.edu.cn.</p><p>Это статическая страница: она работает офлайн и открывается на любом устройстве. Чтобы она «жила» по постоянному адресу, выложите файл на GitHub Pages или Netlify Drop (перетащить файл → получить ссылку) — после этого станут доступны вход через Google и синхронизация через Firebase.</p>";
+  document.getElementById("footer").innerHTML="<p><b>SDUST 2027 · чек-лист документов.</b> Англоязычный бакалавриат Mechatronic Engineering (аналог российского АТПП), Международный колледж Shandong University of Science and Technology, Циндао. Составлено 3 декабря 2026 по официальным страницам SDUST (FAQ Международного колледжа, каталог программ, факспикет октября 2024), российским Госуслугам и профильным гидам — полный список источников во вкладке «Контакты и ссылки». Даты набора 2027 перед подачей подтвердите письмом на admission@sdust.edu.cn.</p><p>Это статическая страница: она работает офлайн и открывается на любом устройстве. Чтобы она «жила» по постоянному адресу, выложите файл на GitHub Pages или Netlify Drop (перетащить файл → получить ссылку) — и открывайте по постоянному адресу с любого устройства.</p>";
 }
 
 /* ---------- запуск ---------- */
@@ -1090,9 +919,8 @@ document.addEventListener("DOMContentLoaded",function(){
   document.getElementById("page-letters").innerHTML=LETTERS_HTML;
   document.getElementById("page-scholar").innerHTML=SCHOLAR_HTML;
   document.getElementById("page-contacts").innerHTML=CONTACTS_HTML;
-  initTabs();initChecklist();initProfiles();initSettings();initFileOps();initFirebase();initMisc();
+  initTabs();initChecklist();initProfiles();initSettings();initFileOps();initMisc();
   renderAll();
-  fbAutoInit();
 });
 </script>
 </body>
